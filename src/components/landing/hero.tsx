@@ -1,22 +1,22 @@
 "use client";
 
-import * as React from "react";
+import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
-import { TrendingUp, FileText, Banknote, BarChart3, ShieldCheck, Users } from "lucide-react";
+import { Check, ShieldCheck, Users } from "@/components/workspace-symbols";
 
 const ROWS = [
-  { icon: TrendingUp, text: "Qualified 4 new leads and updated HubSpot", dept: "Sales", color: "#22d3ee" },
-  { icon: FileText, text: "Checked and filed this week's timesheets", dept: "Admin", color: "#6d3bf5" },
-  { icon: Banknote, text: "Matched 12 supplier bills to POs in Xero", dept: "Finance", color: "#10b981" },
-  { icon: BarChart3, text: "Sent the weekly operations report", dept: "Ops", color: "#f59e0b" },
+  { avatar: "sales", text: "Qualified 4 new leads and updated HubSpot", dept: "Sales", color: "#22d3ee" },
+  { avatar: "assistant", text: "Checked and filed this week's timesheets", dept: "Admin", color: "#6d3bf5" },
+  { avatar: "accounts", text: "Matched 12 supplier bills to POs in Xero", dept: "Finance", color: "#10b981" },
+  { avatar: "operations", text: "Sent the weekly operations report", dept: "Ops", color: "#f59e0b" },
 ];
 
-type HeroProps = { badge?: string; intro?: string };
+type HeroProps = { badge?: string; intro?: string; qualification?: string };
 
 const DEFAULT_INTRO =
   "We build, connect and run AI employees across your sales, admin and finance, inside Microsoft 365, HubSpot and Xero. Done for you, live in weeks, no tech team needed.";
 
-export function LandingHero({ badge = "Built for Australian businesses · 10 to 100 staff", intro = DEFAULT_INTRO }: HeroProps = {}) {
+export function LandingHero({ badge = "Built for Australian businesses · 10 to 100 staff", intro = DEFAULT_INTRO, qualification }: HeroProps = {}) {
   const reduce = useReducedMotion();
   const animate = !reduce;
   const ease = [0.16, 1, 0.3, 1] as const;
@@ -50,11 +50,13 @@ export function LandingHero({ badge = "Built for Australian businesses · 10 to 
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
             <a
               href="#book"
-              className="inline-flex h-13 items-center justify-center rounded-full bg-gradient-to-r from-[#6d3bf5] to-[#0891b2] px-8 py-3.5 text-base font-semibold text-white shadow-[0_12px_34px_-10px_rgba(34,211,238,0.6)] transition-transform hover:-translate-y-0.5"
+              className="inline-flex h-13 items-center justify-center rounded-full bg-[#513779] px-8 py-3.5 text-base font-semibold text-white shadow-[0_12px_34px_-10px_rgba(34,211,238,0.6)] transition-transform hover:-translate-y-0.5"
             >
               Book Free Strategy Session
             </a>
           </div>
+
+          {qualification ? <p className="mt-4 max-w-xl text-sm leading-relaxed text-muted">{qualification}</p> : null}
 
           <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-muted">
             <span className="flex items-center gap-1.5">
@@ -67,22 +69,21 @@ export function LandingHero({ badge = "Built for Australian businesses · 10 to 
 
         {/* hero visual: glass "AI employees" activity card, an example day across departments */}
         <div className="ring-gradient relative rounded-3xl">
-          <div className="relative overflow-hidden rounded-3xl border border-border bg-white/[0.03] p-5 backdrop-blur-sm">
+          <div className="relative overflow-hidden rounded-3xl border border-border bg-surface p-5 backdrop-blur-sm">
             <div className="flex items-center justify-between border-b border-border pb-4">
               <div className="flex items-center gap-3">
-                <span className="grid size-10 place-items-center rounded-xl bg-gradient-to-br from-[#6d3bf5] to-[#0891b2] text-white font-display text-sm font-bold">AI</span>
+                <Image src="/images/xoomhq/hq-robot-headphones.webp" width={42} height={42} className="rounded-xl" alt="" />
                 <div>
-                  <p className="text-sm font-semibold text-foreground">Your AI Employees</p>
-                  <p className="text-xs text-muted">Working now · Sales, Admin, Finance, Ops</p>
+                  <p className="text-sm font-semibold text-foreground">XoomHQ workspace</p>
+                  <p className="text-xs text-muted">Sales, Admin, Finance and Operations</p>
                 </div>
               </div>
               <span className="flex items-center gap-1.5 rounded-full bg-success/10 px-2.5 py-1 text-[11px] font-medium text-success">
-                <span className="size-1.5 rounded-full bg-success" /> Online
+                <span className="size-1.5 rounded-full bg-success" /> Demo
               </span>
             </div>
             <ul className="mt-4 space-y-2.5">
               {ROWS.map((r, i) => {
-                const Icon = r.icon;
                 return (
                   <motion.li
                     key={r.text}
@@ -91,16 +92,12 @@ export function LandingHero({ badge = "Built for Australian businesses · 10 to 
                     transition={{ duration: 0.5, ease, delay: 0.6 + i * 0.15 }}
                     className="flex items-center gap-3 rounded-xl border border-border bg-white/[0.02] px-3.5 py-3"
                   >
-                    <span className="grid size-8 shrink-0 place-items-center rounded-lg" style={{ backgroundColor: `${r.color}22`, color: r.color }}>
-                      <Icon className="size-4" aria-hidden />
-                    </span>
+                    <Image src={`/images/xoomhq/roles/${r.avatar}.svg`} width={32} height={32} alt="" />
                     <span className="flex-1 text-sm text-foreground">
                       {r.text}
                       <span className="ml-2 text-[10.5px] uppercase tracking-[0.08em] text-muted-2">{r.dept}</span>
                     </span>
-                    <svg viewBox="0 0 24 24" className="size-4 text-success" fill="none" stroke="currentColor" strokeWidth="3" aria-hidden>
-                      <path d="M20 6 9 17l-5-5" strokeLinecap="round" strokeLinejoin="round" />
-                    </svg>
+                    <Check className="size-4 text-success" />
                   </motion.li>
                 );
               })}

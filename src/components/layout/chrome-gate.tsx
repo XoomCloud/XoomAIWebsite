@@ -17,7 +17,7 @@ export function ChromeGate({ children }: { children: React.ReactNode }) {
       <main id="main" className="flex-1">
         {children}
       </main>
-      {!bare && <Footer />}
+      {!bare && <Footer showInvitation={pathname !== "/"} />}
     </>
   );
 }

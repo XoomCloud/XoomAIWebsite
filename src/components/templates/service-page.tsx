@@ -12,7 +12,7 @@ import { Reveal } from "@/components/motion/reveal";
 import { IconBadge } from "@/components/icon-badge";
 import { JsonLd, serviceSchema } from "@/components/seo/json-ld";
 import { getService } from "@/content/services";
-import { AlertTriangle } from "lucide-react";
+import { AlertTriangle } from "@/components/workspace-symbols";
 
 export function serviceMetadata(slug: string): Metadata {
   const s = getService(slug);
@@ -83,7 +83,7 @@ export function ServicePage({ slug }: { slug: string }) {
         <div className="mt-12 grid gap-5 md:grid-cols-3">
           {s.whyPoints.map((w, i) => (
             <Reveal key={w.title} delay={i} className="card-surface rounded-2xl p-6">
-              <IconBadge name={w.icon} index={i} />
+              <IconBadge name={w.icon} />
               <h3 className="mt-4 font-display text-lg font-semibold">{w.title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-muted">{w.description}</p>
             </Reveal>

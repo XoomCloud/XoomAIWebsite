@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState, type MouseEvent } from "react";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "@/components/workspace-symbols";
 import { useRouter } from "next/navigation";
 import { trackEvent, ConversionEvents } from "@/lib/analytics";
 import { trackMetaCustom } from "@/lib/meta";

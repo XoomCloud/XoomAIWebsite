@@ -8,8 +8,7 @@ import {
   Globe, RefreshCw, AlarmClock, PhoneCall, FileCheck2, Brain, Layers,
   Settings, Gauge, Rocket, Building, Stethoscope, Gavel, KeyRound, Mailbox,
   MapPin, EyeOff,
-  type LucideIcon,
-} from "lucide-react";
+} from "@/components/workspace-symbols";
 
 /** Curated icon registry — only these icons are bundled (tree-shaken). */
 export const iconMap = {
@@ -22,7 +21,7 @@ export const iconMap = {
   Globe, RefreshCw, AlarmClock, PhoneCall, FileCheck2, Brain, Layers,
   Settings, Gauge, Rocket, Building, Stethoscope, Gavel, KeyRound, Mailbox,
   MapPin, EyeOff,
-} satisfies Record<string, LucideIcon>;
+};
 
 export type IconName = keyof typeof iconMap;
 

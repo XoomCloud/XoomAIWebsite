@@ -3,7 +3,7 @@
 import * as React from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { Menu, X, ChevronDown, Phone } from "lucide-react";
+import { Menu, X, ChevronDown, Phone } from "@/components/workspace-symbols";
 import { MAIN_NAV, SITE } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import { CTAButton } from "@/components/cta-button";
@@ -22,12 +22,13 @@ export function Header() {
 
   React.useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
+    return () => { document.body.style.overflow = ""; };
   }, [open]);
 
   return (
     <header
       className={cn(
-        "fixed inset-x-0 top-0 z-50 transition-all duration-300",
+        "hq-header fixed inset-x-0 top-0 z-50 transition-all duration-300",
         scrolled ? "border-b border-border bg-background/80 backdrop-blur-xl" : "border-b border-transparent",
       )}
     >
@@ -43,18 +44,18 @@ export function Header() {
           />
         </Link>
 
-        <nav className="hidden items-center gap-1 lg:flex" aria-label="Primary">
+        <nav className="hidden items-center gap-1 xl:flex" aria-label="Primary">
           {MAIN_NAV.map((item) => (
             <div key={item.label} className="group relative">
               <Link
                 href={item.href}
-                className="flex items-center gap-1 rounded-full px-3.5 py-2 text-sm text-muted transition-colors hover:text-foreground"
+                className="flex items-center gap-1 rounded-full px-2.5 py-2 text-sm text-muted transition-colors hover:text-foreground"
               >
                 {item.label}
                 {item.children && <ChevronDown className="size-3.5 opacity-60" aria-hidden />}
               </Link>
               {item.children && (
-                <div className="invisible absolute left-0 top-full w-72 translate-y-1 pt-2 opacity-0 transition-all duration-200 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
+                <div className="invisible absolute left-0 top-full w-72 translate-y-1 pt-2 opacity-0 transition-all duration-200 group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
                   <div className="card-surface overflow-hidden rounded-2xl p-2">
                     {item.children.map((child) => (
                       <Link
@@ -75,7 +76,7 @@ export function Header() {
           ))}
         </nav>
 
-        <div className="hidden items-center gap-5 lg:flex">
+        <div className="hidden items-center gap-5 xl:flex">
           <a
             href={SITE.phoneHref}
             className="inline-flex items-center gap-2 text-sm font-semibold text-foreground transition-colors hover:text-primary"
@@ -91,7 +92,7 @@ export function Header() {
 
         <button
           type="button"
-          className="grid size-10 place-items-center rounded-lg border border-border text-foreground lg:hidden"
+          className="grid size-10 place-items-center rounded-lg border border-border text-foreground xl:hidden"
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
           onClick={() => setOpen((v) => !v)}
@@ -102,7 +103,7 @@ export function Header() {
 
       {/* Mobile menu */}
       {open && (
-        <div className="fixed inset-0 top-16 z-40 overflow-y-auto bg-background/98 backdrop-blur-xl lg:hidden">
+        <div className="fixed inset-0 top-16 z-40 overflow-y-auto bg-background/98 backdrop-blur-xl xl:hidden">
           <nav className="container-xa flex flex-col gap-1 py-6" aria-label="Mobile">
             {MAIN_NAV.map((item) => (
               <div key={item.label} className="border-b border-border/60 py-2">

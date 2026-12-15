@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { CheckCircle2 } from "lucide-react";
+import { CheckCircle2 } from "@/components/workspace-symbols";
 import { RevealGroup, revealItem } from "@/components/motion/reveal";
 
 /** "What we deliver" / capability checklist with two-column layout. */

@@ -20,7 +20,7 @@ const IMAGE_POOL = [
   "/images/people/advisor.jpg",
   "/images/people/business-handshake.jpg",
 ];
-import { ArrowRight, ShieldCheck, AlertTriangle } from "lucide-react";
+import { ArrowRight, ShieldCheck, AlertTriangle } from "@/components/workspace-symbols";
 
 export function IndustryPage({ slug }: { slug: string }) {
   const ind = getIndustry(slug);

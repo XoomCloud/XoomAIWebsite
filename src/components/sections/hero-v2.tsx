@@ -1,249 +1,114 @@
 "use client";
 
-import * as React from "react";
-import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
-import {
-  Phone, TrendingUp, Headphones, Banknote, Workflow, Users, Sparkles,
-  ArrowRight, ArrowDown, type LucideIcon,
-} from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 import { CTAButton } from "@/components/cta-button";
-import { SITE } from "@/lib/site";
+import { EmployeeAvatar } from "@/components/icon-badge";
+import { ArrowDown, ArrowRight, Check, Mail, MessageSquare } from "@/components/workspace-symbols";
+import "./workspace-hero.css";
 
-/* Departments drive the live task feed */
-type Dept = { label: string; color: string; task: string; icon: LucideIcon };
-
-const DEPTS: Dept[] = [
-  { label: "Reception", color: "#22d3ee", task: "Call answered", icon: Phone },
-  { label: "Sales", color: "#22d3ee", task: "Lead qualified", icon: TrendingUp },
-  { label: "Support", color: "#d017c9", task: "Ticket closed", icon: Headphones },
-  { label: "Finance", color: "#10b981", task: "Invoice processed", icon: Banknote },
-  { label: "Operations", color: "#6d3bf5", task: "Workflow run", icon: Workflow },
-  { label: "HR", color: "#f59e0b", task: "Candidate screened", icon: Users },
-  { label: "Marketing", color: "#6d3bf5", task: "Campaign scheduled", icon: Sparkles },
-];
-
-/* ── Live task feed ─────────────────────────────────────────────────────── */
-
-function TaskFeed({ animate }: { animate: boolean }) {
-  const [tick, setTick] = React.useState(0);
-  React.useEffect(() => {
-    if (!animate) return;
-    const t = setInterval(() => setTick((v) => v + 1), 1700);
-    return () => clearInterval(t);
-  }, [animate]);
-
-  const items = [0, 1, 2, 3].map((o) => {
-    const idx = ((tick - o) % DEPTS.length + DEPTS.length) % DEPTS.length;
-    return { ...DEPTS[idx], key: `${tick - o}` };
-  });
-
-  return (
-    <div className="panel w-full overflow-hidden p-2.5">
-      <div className="mb-2 flex items-center gap-2 px-2 pt-1 text-[11px] font-medium text-muted">
-        <span className="relative flex size-2">
-          {animate && <span className="absolute inline-flex size-full animate-ping rounded-full bg-success/60" />}
-          <span className="relative inline-flex size-2 rounded-full bg-success" />
-        </span>
-        Live · your AI workforce, working now
-      </div>
-      <div className="space-y-1.5">
-        <AnimatePresence initial={false} mode="popLayout">
-          {items.map((it, i) => {
-            const Icon = it.icon;
-            return (
-              <motion.div
-                key={it.key}
-                layout
-                initial={animate ? { opacity: 0, y: -10, scale: 0.98 } : false}
-                animate={{ opacity: i === 0 ? 1 : 0.6 - i * 0.13, y: 0, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.98 }}
-                transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-                className="flex items-center gap-3 rounded-xl border border-border bg-surface-2/50 px-3 py-2.5"
-              >
-                <span className="grid size-7 shrink-0 place-items-center rounded-lg" style={{ backgroundColor: `${it.color}1f`, color: it.color }}>
-                  <Icon className="size-3.5" aria-hidden />
-                </span>
-                <span className="flex-1 text-sm text-foreground">{it.task}</span>
-                <span className="text-[11px] text-muted-2">{it.label}</span>
-                <svg viewBox="0 0 24 24" className="size-4 text-success" fill="none" stroke="currentColor" strokeWidth="3" aria-hidden>
-                  <path d="M20 6 9 17l-5-5" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-              </motion.div>
-            );
-          })}
-        </AnimatePresence>
-      </div>
-    </div>
-  );
-}
-
-/* ── Count-up proof ─────────────────────────────────────────────────────── */
-
-function useCountUp(target: number, animate: boolean, duration = 1600) {
-  const [val, setVal] = React.useState(animate ? 0 : target);
-  React.useEffect(() => {
-    if (!animate) {
-      // eslint-disable-next-line react-hooks/set-state-in-effect
-      setVal(target);
-      return;
-    }
-    let raf = 0;
-    let start: number | null = null;
-    const step = (ts: number) => {
-      if (start === null) start = ts;
-      const p = Math.min((ts - start) / duration, 1);
-      const eased = 1 - Math.pow(1 - p, 3);
-      setVal(Math.round(target * eased));
-      if (p < 1) raf = requestAnimationFrame(step);
-    };
-    raf = requestAnimationFrame(step);
-    return () => cancelAnimationFrame(raf);
-  }, [target, duration, animate]);
-  return val;
-}
-
-function Stat({ target, suffix, label, animate }: { target: number; suffix?: string; label: string; animate: boolean }) {
-  const v = useCountUp(target, animate);
-  return (
-    <div>
-      <div className="font-display text-2xl font-semibold tracking-tight text-foreground md:text-3xl">
-        {v.toLocaleString("en-AU")}{suffix}
-      </div>
-      <div className="mt-1 text-xs text-muted">{label}</div>
-    </div>
-  );
-}
-
-/* ── Hero ───────────────────────────────────────────────────────────────── */
+const steps = ["Weekly summary", "Hand off to Sales", "Review the draft"];
+const staff = [
+  { team: "chief", name: "Chief" },
+  { team: "operations", name: "Operations" },
+  { team: "assistant", name: "Assistant" },
+  { team: "marketing", name: "Marketing" },
+  { team: "sales", name: "Sales" },
+  { team: "accounts", name: "Finance" },
+] as const;
 
 export function HeroV2() {
-  const reduce = useReducedMotion();
-  const animate = !reduce;
-  const ease = [0.16, 1, 0.3, 1] as const;
+  const track = useRef<HTMLElement>(null);
+  const pin = useRef<HTMLDivElement>(null);
+  const [step, setStep] = useState(0);
 
-  return (
-    <section className="on-dark relative flex min-h-[100svh] flex-col overflow-hidden">
-      {/* clean dark stage — soft brand glow + vignette, no busy animation */}
-      <div
-        className="pointer-events-none absolute inset-0"
-        style={{ background: "radial-gradient(80% 55% at 50% 0%, rgba(34,211,238,0.1) 0%, rgba(109,59,245,0.08) 40%, transparent 72%)" }}
-        aria-hidden
-      />
-      <div
-        className="pointer-events-none absolute inset-0"
-        style={{ background: "radial-gradient(120% 80% at 50% 38%, rgba(6,7,11,0) 45%, rgba(6,7,11,0.55) 78%, rgba(6,7,11,0.95) 100%)" }}
-        aria-hidden
-      />
+  useEffect(() => {
+    const section = track.current;
+    const stage = pin.current;
+    if (!section || !stage) return;
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const range = section.offsetHeight - stage.offsetHeight;
+      if (range < 2) return;
+      stage.style.setProperty("--pin-top", Math.min(0, window.innerHeight - stage.offsetHeight) + "px");
+      const progress = Math.min(1, Math.max(0, -section.getBoundingClientRect().top / range));
+      stage.style.setProperty("--travel", String(progress));
+      setStep(Math.min(2, Math.floor(progress * 3)));
+    };
+    const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
+    const observer = new ResizeObserver(schedule);
+    observer.observe(section);
+    observer.observe(stage);
+    window.addEventListener("scroll", schedule, { passive: true });
+    update();
+    return () => { observer.disconnect(); window.removeEventListener("scroll", schedule); cancelAnimationFrame(frame); };
+  }, []);
 
-      <div className="container-xa relative flex flex-1 flex-col justify-center pt-28 pb-16 md:pt-32">
-        <div className="grid items-center gap-12 lg:grid-cols-[1.15fr_0.85fr]">
-          {/* copy */}
-          <div className="max-w-2xl">
-            <motion.span
-              initial={animate ? { opacity: 0, y: 10 } : false}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, ease }}
-              className="eyebrow text-[color:var(--color-muted)]"
-            >
-              <span className="relative flex size-2">
-                {animate && <span className="absolute inline-flex size-full animate-ping rounded-full bg-primary/60" />}
-                <span className="relative inline-flex size-2 rounded-full bg-primary" />
-              </span>
-              The AI Workforce Platform · Australian made
-            </motion.span>
+  function choose(index: number) {
+    const section = track.current;
+    const stage = pin.current;
+    if (!section || !stage) return;
+    const range = section.offsetHeight - stage.offsetHeight;
+    if (range > 1) {
+      const top = window.scrollY + section.getBoundingClientRect().top;
+      window.scrollTo({ top: top + range * [0, 0.5, 0.91][index], behavior: "instant" });
+    }
+    setStep(index);
+  }
 
-            <motion.h1
-              initial={animate ? { opacity: 0, y: 18 } : false}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, ease, delay: 0.05 }}
-              className="display-hero mt-6 text-foreground"
-            >
-              Hire your first{" "}
-              <span className="text-gradient">AI&nbsp;employee.</span>
-            </motion.h1>
-
-            <motion.p
-              initial={animate ? { opacity: 0, y: 18 } : false}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, ease, delay: 0.15 }}
-              className="mt-6 max-w-xl text-lg leading-relaxed text-muted md:text-xl"
-            >
-              XoomAgent™ puts a digital employee in every department — answering calls, replying to email,
-              qualifying leads, processing invoices and running workflows inside Microsoft 365, Google
-              Workspace and your CRM. Fully managed by XoomAI.
-            </motion.p>
-
-            <motion.div
-              initial={animate ? { opacity: 0, y: 18 } : false}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, ease, delay: 0.25 }}
-              className="mt-9 flex flex-col gap-3 sm:flex-row"
-            >
-              <CTAButton booking size="lg" eventLabel="herov2_primary">
-                Build My AI Employee <ArrowRight className="size-4" />
-              </CTAButton>
-              <CTAButton href="#workforce" variant="outline" size="lg" eventLabel="herov2_secondary">
-                See it in action
-              </CTAButton>
-            </motion.div>
-
-            <motion.a
-              href={SITE.phoneHref}
-              initial={animate ? { opacity: 0, y: 12 } : false}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, ease, delay: 0.35 }}
-              className="group mt-6 inline-flex items-center gap-3"
-              data-cta="hero_call"
-            >
-              <span className="grid size-10 place-items-center rounded-full bg-primary/15 text-primary ring-1 ring-inset ring-primary/30 transition-colors group-hover:bg-primary/25">
-                <Phone className="size-4" aria-hidden />
-              </span>
-              <span className="leading-tight">
-                <span className="block text-xs uppercase tracking-[0.16em] text-muted-2">Prefer to talk? Call us</span>
-                <span className="font-display text-xl font-semibold text-foreground transition-colors group-hover:text-primary md:text-2xl">
-                  {SITE.phone}
-                </span>
-              </span>
-            </motion.a>
-
-            <motion.div
-              initial={animate ? { opacity: 0 } : false}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.8, ease, delay: 0.5 }}
-              className="mt-12 grid max-w-lg grid-cols-3 gap-6 border-t border-border pt-6"
-            >
-              <Stat target={48000} suffix="+" label="Tasks automated" animate={animate} />
-              <Stat target={12400} suffix="+" label="Calls answered" animate={animate} />
-              <Stat target={9200} suffix="+" label="Hours returned" animate={animate} />
-            </motion.div>
-            <p className="mt-3 text-[11px] text-muted-2">Indicative aggregate activity across XoomAgent™ deployments.</p>
+  return <>
+    <section className="flight-track" ref={track} aria-label="XoomHQ product walkthrough">
+      <div className="flight-pin" ref={pin} data-step={step}>
+        <div className="container-xa flight-layout">
+          <div className="flight-copy">
+            <div className="hq-signature"><span>XoomHQ <small>by XoomAI</small></span></div>
+            <h1>Your AI workforce.<br/><em>One workspace.</em></h1>
+            <p>Ask Chief for the weekly numbers. Pass the follow-up to Sales. Your managed AI team does the work in XoomHQ, ready for your review.</p>
+            <CTAButton booking eventLabel="herov2_primary">Book a Free AI Workflow Audit <ArrowRight size={16} /></CTAButton>
+            <a className="flight-skip" href="#client-proof">Skip the demo <ArrowDown size={14}/></a>
           </div>
-
-          {/* live feed */}
-          <motion.div
-            initial={animate ? { opacity: 0, y: 24, scale: 0.98 } : false}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            transition={{ duration: 0.8, ease, delay: 0.35 }}
-            className="hidden lg:block"
-          >
-            <TaskFeed animate={animate} />
-          </motion.div>
+          <div className="flight-demo">
+            <div className="flight-perspective">
+              <div className="flight-mascot" aria-hidden="true">
+                <div className="mascot-floor" />
+                <div className="mascot-turn">
+                  <svg viewBox="17 28 216 184" className="mascot-portrait" focusable="false">
+                    <defs><clipPath id="headphone-silhouette">
+                      <path fillRule="evenodd" clipRule="evenodd" d="M23 138Q24 118 35 111L36 99Q42 77 53 65Q52 54 67 53Q123 11 185 53Q199 52 200 66Q214 84 217 108Q227 116 227 140Q226 165 216 173Q208 181 197 180Q193 197 183 201Q169 206 124 206Q83 207 67 201Q57 197 52 179Q39 179 30 169Q23 162 23 138ZM79 53Q123 25 174 53Q158 58 139 75Q126 73 115 76Q97 58 79 53ZM47 100Q49 89 58 79L62 91Q55 93 51 103ZM200 86L202 80Q210 94 210 102L205 101Z" />
+                    </clipPath></defs>
+                    <image href="/images/xoomhq/hq-robot-headphones.webp" width="256" height="256" clipPath="url(#headphone-silhouette)" />
+                  </svg>
+                </div>
+              </div>
+              <div className="flight-window" aria-label="XoomHQ demo workspace">
+                <div className="flight-toolbar"><i aria-hidden="true"><b/><b/><b/></i><strong><EmployeeAvatar team={step === 2 ? "sales" : "chief"} size={22}/>{step === 2 ? "Sales" : "Chief"}</strong><span>Demo workspace</span></div>
+                <div className="flight-sidebar"><small>Workspace</small>{staff.map(member => {
+                  const face = <><EmployeeAvatar team={member.team} size={25}/>{member.name}</>;
+                  if (member.team === "chief" || member.team === "sales") {
+                    const index = member.team === "chief" ? 0 : 2;
+                    return <button key={member.team} type="button" aria-label={`Open ${member.name} conversation`} className={(step === 2 ? 2 : 0) === index ? "active" : ""} onClick={() => choose(index)}>{face}</button>;
+                  }
+                  return <div key={member.team}>{face}</div>;
+                })}</div>
+                <div className="flight-chat" key={step} aria-live="off">
+                  {step === 0 && <><span className="chat-author">Chief</span><div className="chat-bubble"><strong>Your weekly sales summary is ready.</strong><ul><li>12 new enquiries</li><li>4 demos booked</li><li>3 follow-ups due Friday</li></ul></div></>}
+                  {step === 1 && <><span className="chat-author">You → Chief</span><div className="chat-request">Can you add next steps for the demos and prepare a follow-up email?</div><div className="chat-route"><EmployeeAvatar team="chief" size={29}/><span/><ArrowRight size={14}/><EmployeeAvatar team="sales" size={29}/></div></>}
+                  {step === 2 && <><span className="chat-author">Sales</span><div className="chat-bubble"><small className="draft-subject">Draft email · Demo follow-up</small><strong>Next steps for your demo</strong><p>Thanks for your enquiry. Who should join the demo, and what time works for your team?</p></div></>}
+                </div>
+                <div className="flight-input" aria-hidden="true"><span>＋</span>Message {step === 2 ? "Sales" : "Chief"}<span>↑</span></div>
+                <div className="flight-output" key={'output'+step}>
+                  <EmployeeAvatar team={step === 0 ? "chief" : "sales"} size={42}/>
+                  <span><small>{["Chief", "Chief → Sales", "Sales"][step]}</small><strong>{["Weekly summary ready", "Follow-up assigned", "Email draft for review"][step]}</strong></span>
+                  {step===2 ? <Mail size={21}/> : step===1 ? <MessageSquare size={21}/> : <Check size={21}/>}
+                </div>
+              </div>
+            </div>
+            <div className="flight-controls" role="group" aria-label="Select a demo scene">{steps.map((name,i) => <button type="button" key={name} aria-pressed={step===i} onClick={()=>choose(i)}><i aria-hidden="true"/>{name}</button>)}</div>
+            <div className="flight-foot"><span className="flight-scroll"><ArrowDown size={14}/> Scroll through the demo</span><a href="/images/xoomhq/chief-workspace.webp" target="_blank" rel="noreferrer">View app screenshot ↗</a></div>
+          </div>
         </div>
       </div>
-
-      {/* scroll cue */}
-      <a
-        href="#workforce"
-        className="relative z-10 mx-auto mb-7 flex flex-col items-center gap-1.5 text-[11px] uppercase tracking-[0.2em] text-muted-2 transition-colors hover:text-foreground"
-      >
-        Inside the workforce
-        <motion.span
-          animate={animate ? { y: [0, 5, 0] } : undefined}
-          transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
-        >
-          <ArrowDown className="size-4" aria-hidden />
-        </motion.span>
-      </a>
     </section>
-  );
+    <div className="container-xa" id="client-proof"><div className="hq-metrics"><p>Across XoomAgent™ deployments<small>Indicative aggregate activity</small></p>{[["48,000+","Tasks automated"],["12,400+","Calls answered"],["9,200+","Hours returned"]].map(([value,label])=><div key={label}><strong>{value}</strong><span>{label}</span></div>)}</div></div>
+  </>;
 }

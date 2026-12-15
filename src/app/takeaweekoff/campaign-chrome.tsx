@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, Phone } from "lucide-react";
+import { ArrowLeft, Phone } from "@/components/workspace-symbols";
 import { SITE } from "@/lib/site";
 import { AuditLink } from "./campaign-interactions";
 import styles from "./campaign.module.css";

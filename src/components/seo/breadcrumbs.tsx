@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ChevronRight } from "lucide-react";
+import { ChevronRight } from "@/components/workspace-symbols";
 import { JsonLd, breadcrumbSchema } from "./json-ld";
 
 export type Crumb = { name: string; href: string };

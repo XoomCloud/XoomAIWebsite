@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 60">
+  <style>.eyes{transform-origin:center;transform-box:fill-box;animation:blink 6.45s -3.95s infinite}@keyframes blink{0%,44%,48%,100%{transform:scaleY(1)}46%{transform:scaleY(.12)}}@media(prefers-reduced-motion:reduce){.eyes{animation:none}}</style><defs><linearGradient id="body" x2=".38" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#ffabd5"/><stop offset=".55" stop-color="#ec68a9"/><stop offset="1" stop-color="#b53b80"/></linearGradient></defs>
+  <path d="M7 43Q11 40 12 30Q13 12 26 8Q39 4 45 18Q48 23 48 32Q48 38 53 44Q56 50 46 52Q26 56 10 51Q4 50 7 43Z" fill="#b53b80" transform="translate(0 1.5)"/>
+  <path d="M7 43Q11 40 12 30Q13 12 26 8Q39 4 45 18Q48 23 48 32Q48 38 53 44Q56 50 46 52Q26 56 10 51Q4 50 7 43Z" fill="url(#body)" stroke="#b53b80" stroke-opacity=".32" stroke-width=".8"/>
+  <g class="eyes" fill="#21232f"><rect x="22" y="24" width="4" height="10" rx="2"/><rect x="33" y="24" width="4" height="10" rx="2"/></g>
+  <g fill="none" color="#b53b80" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 41q3 3 6 0m6 0q3 3 6 0"/></g>
+</svg>

@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import { Calculator, TrendingUp, Clock, ArrowRight } from "lucide-react";
+import { Calculator, TrendingUp, Clock, ArrowRight } from "@/components/workspace-symbols";
 
 function useAnimatedNumber(target: number, animate: boolean, duration = 700) {
   const [val, setVal] = React.useState(target);

@@ -2,23 +2,17 @@
 
 import Image from "next/image";
 import { motion } from "framer-motion";
-import {
-  TrendingUp, Headphones, Briefcase, Banknote, Workflow, Sparkles, Users, BookOpen,
-  type LucideIcon,
-} from "lucide-react";
+type Node = { label: string; avatar: string };
 
-type Node = { label: string; icon: LucideIcon; tone: string };
-
-// 8 roles arranged around the centre (3×3 grid: 3 top, 2 sides, 3 bottom).
 const NODES: Node[] = [
-  { label: "Sales Rep", icon: TrendingUp, tone: "#0e9fc0" },
-  { label: "Executive Assistant", icon: Briefcase, tone: "#6d3bf5" },
-  { label: "Marketing", icon: Sparkles, tone: "#c026d3" },
-  { label: "Customer Service", icon: Headphones, tone: "#0e9fc0" },
-  { label: "Accounts Officer", icon: Banknote, tone: "#0f9d6b" },
-  { label: "HR & People", icon: Users, tone: "#c026d3" },
-  { label: "Operations", icon: Workflow, tone: "#6d3bf5" },
-  { label: "Knowledge", icon: BookOpen, tone: "#0e9fc0" },
+  { label: "Sales Rep", avatar: "sales" },
+  { label: "Executive Assistant", avatar: "assistant" },
+  { label: "Marketing", avatar: "marketing" },
+  { label: "Customer Service", avatar: "support" },
+  { label: "Accounts Officer", avatar: "accounts" },
+  { label: "HR & People", avatar: "people" },
+  { label: "Operations", avatar: "operations" },
+  { label: "Knowledge", avatar: "knowledge" },
 ];
 
 // endpoints (%) of each node's cell centre in the 3×3 grid, matching render order
@@ -29,7 +23,6 @@ const ENDPOINTS = [
 ];
 
 function NodeCard({ node, i }: { node: Node; i: number }) {
-  const Icon = node.icon;
   return (
     <motion.div
       initial={{ opacity: 0, scale: 0.9 }}
@@ -38,12 +31,7 @@ function NodeCard({ node, i }: { node: Node; i: number }) {
       transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1], delay: 0.15 + i * 0.06 }}
       className="relative z-10 flex items-center gap-2 self-center justify-self-center rounded-xl border border-border bg-surface px-2.5 py-2 shadow-[0_8px_20px_-12px_rgba(10,12,18,0.35)]"
     >
-      <span
-        className="grid size-7 shrink-0 place-items-center rounded-lg"
-        style={{ backgroundColor: `${node.tone}1f`, color: node.tone }}
-      >
-        <Icon className="size-4" aria-hidden />
-      </span>
+      <Image src={`/images/xoomhq/roles/${node.avatar}.svg`} width={28} height={28} alt="" />
       <span className="text-[11px] font-semibold leading-tight text-foreground">{node.label}</span>
     </motion.div>
   );
@@ -86,10 +74,10 @@ export function RoleHub() {
           <span className="pointer-events-none absolute inset-0 rounded-2xl" style={{ boxShadow: "0 0 40px -6px rgba(109,59,245,0.45)" }} aria-hidden />
           <div className="grid size-24 place-items-center rounded-2xl border border-border bg-surface p-3 md:size-28">
             <Image
-              src="/images/XoomAgent_Square.png"
-              alt="XoomAgent™"
-              width={2180}
-              height={1472}
+              src="/images/xoomhq/hq-robot-headphones.webp"
+              alt="XoomHQ workspace"
+              width={112}
+              height={112}
               className="h-auto w-full object-contain"
             />
           </div>

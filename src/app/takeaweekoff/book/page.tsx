@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Check, Clock3, ExternalLink, Phone } from "lucide-react";
+import { Check, Clock3, ExternalLink, Phone } from "@/components/workspace-symbols";
 import { MeetingEmbed } from "@/components/landing/meeting-embed";
 import { BookingLeadTracker } from "@/components/landing/booking-lead-tracker";
 import { SITE } from "@/lib/site";

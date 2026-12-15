@@ -1,4 +1,4 @@
-import { Quote } from "lucide-react";
+import { Quote } from "@/components/workspace-symbols";
 import { Reveal } from "@/components/motion/reveal";
 
 export type Testimonial = { quote: string; name: string; role: string };

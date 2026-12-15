@@ -5,7 +5,7 @@ import { MeetingEmbed } from "@/components/landing/meeting-embed";
 import { BookingLeadTracker } from "@/components/landing/booking-lead-tracker";
 import { SITE } from "@/lib/site";
 import { meetingUrls, type BookingSearchParams } from "@/lib/meeting-url";
-import { CalendarClock, ShieldCheck, Clock } from "lucide-react";
+import { CalendarClock, ShieldCheck, Clock } from "@/components/workspace-symbols";
 
 export const metadata: Metadata = {
   title: { absolute: "Book Your AI Strategy Session | XoomAI" },

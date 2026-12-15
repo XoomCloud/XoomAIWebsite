@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { X, ArrowRight, CheckCircle2 } from "lucide-react";
+import { X, ArrowRight, CheckCircle2 } from "@/components/workspace-symbols";
 import { RevealGroup, revealItem } from "@/components/motion/reveal";
 
 export type PainSolution = { pain: string; solution: string };

@@ -1,33 +1,34 @@
 @import "tailwindcss";
+@import "../../public/fonts/montserrat/font.css";
 
 /*
   XoomAI — v2 "Living Company". Stark, premium, confident.
   Predominantly clean light site with one cinematic dark hero stage and dark feature bands.
   Restrained palette: ink + paper, electric cyan accent, with violet/magenta as functional
-  data-flow colours in the live visualisations. Display: Space Grotesk. Body: Inter.
+  data-flow colours in the live visualisations.
 */
 
 @theme {
-  --color-background: #f6f7f9;     /* cool near-white */
+  --color-background: #fbfaf8;     /* cool near-white */
   --color-surface: #ffffff;
-  --color-surface-2: #eef1f5;
-  --color-border: #e3e7ee;
+  --color-surface-2: #f1eff4;
+  --color-border: #dfdde2;
   --color-foreground: #0a0c12;     /* ink */
   --color-muted: #535b6b;
-  --color-muted-2: #888f9f;
+  --color-muted-2: #645f6b;
 
-  --color-primary: #0a93b3;        /* readable cyan on light */
-  --color-primary-bright: #22d3ee; /* electric cyan for glow/fills */
+  --color-primary: #60429b;        /* readable cyan on light */
+  --color-primary-bright: #ae8eda; /* electric cyan for glow/fills */
   --color-primary-foreground: #ffffff;
-  --color-accent: #6d3bf5;         /* violet (functional) */
+  --color-accent: #6941a7;         /* violet (functional) */
   --color-magenta: #d017c9;
   --color-accent-foreground: #ffffff;
   --color-ink: #0a0c12;
   --color-success: #10b981;
   --color-warning: #f59e0b;
 
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-space-grotesk), var(--font-inter), ui-sans-serif, sans-serif;
+  --font-sans: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-sans);
 
   --radius: 1rem;
 
@@ -35,7 +36,7 @@
   --shadow-lift: 0 2px 6px rgba(10, 12, 18, 0.06), 0 36px 70px -34px rgba(34, 211, 238, 0.3);
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 
-  --brand-gradient: linear-gradient(110deg, #22d3ee 0%, #6d3bf5 52%, #d017c9 100%);
+  --brand-gradient: linear-gradient(110deg,#563888,#83529e);
 }
 
 @layer base {
@@ -53,6 +54,12 @@
     font-weight: 600;
     letter-spacing: -0.03em;
     text-wrap: balance;
+  }
+  /* Preserve the approved homepage hero, including its native app typography. */
+  .flight-track, #client-proof {
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    --font-display: var(--font-sans);
+    font-family: var(--font-sans);
   }
   ::selection { background: color-mix(in oklab, var(--color-primary-bright) 30%, transparent); }
   :focus-visible { outline: 2px solid var(--color-primary); outline-offset: 3px; border-radius: 4px; }
@@ -83,7 +90,7 @@
   }
 
   .glow-radial {
-    background: radial-gradient(50% 50% at 50% 0%, rgba(34, 211, 238, 0.12) 0%, rgba(109, 59, 245, 0.08) 44%, transparent 72%);
+    background: radial-gradient(50% 50% at 50% 0%, rgba(153, 122, 205, 0.10) 0%, rgba(109, 59, 245, 0.08) 44%, transparent 72%);
   }
 
   .ring-gradient { position: relative; }
@@ -109,7 +116,7 @@
     --color-border: #1e2433;
     --color-foreground: #f0f3f9;
     --color-muted: #9aa3b5;
-    --color-muted-2: #6a7283;
+    --color-muted-2: #a7adbb;
     --color-primary: #2fd4ee;
     --color-primary-foreground: #06222a;
     background-color: var(--color-background);
@@ -220,3 +227,83 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* XoomHQ marketing surfaces use the app's neutral chrome and warm role colours. */
+.hq-header { background: rgb(251 250 248 / 96%); border-bottom: 1px solid #e6e3e5; }
+.hq-footer { background: #eeedf1; }
+.hq-inner { border-bottom: 1px solid var(--color-border); background: linear-gradient(112deg,#fbfaf8 48%,#f3eef9); }
+.hq-inner > .container-xa { padding-block: clamp(2.5rem,5vw,4.5rem); }
+.hq-home { padding-top: clamp(7.5rem,10.8vw,10.75rem); }
+.hq-intro { display: grid; grid-template-columns: minmax(0,.85fr) minmax(0,1.15fr); align-items: center; gap: clamp(1.75rem,4vw,4.75rem); }
+.hq-signature { display: inline-flex; align-items:center; gap: .65rem; font-weight: 680; font-size: 1.05rem; letter-spacing: -.035em; }
+.hq-signature img { border-radius: 12px; }
+.hq-signature small { margin-left:.35rem; font-weight:450; color:#635e6b; letter-spacing:0; font-size:.86rem; }
+.hq-copy h1 { margin: 1.45rem 0 1.15rem; font-size: clamp(3rem,5.1vw,5rem); line-height:1.01; font-weight:620; letter-spacing:-.067em; }
+.hq-copy em { font-style:normal; color:#70519a; }
+.hq-copy > p { max-width: 31rem; color:#504c58; font-size:clamp(1rem,1.4vw,1.19rem); line-height:1.55; }
+.hq-actions { display:flex; flex-wrap:wrap; align-items:center; column-gap:1.35rem; row-gap:.3rem; margin-top:1.7rem; }
+.hq-actions > a:first-child { min-height:3rem; padding-inline:1.25rem; }
+.hq-phone { display:inline-flex; align-items:center; gap:.5rem; color:#605b67; font-size:.86rem; padding-block:.75rem; }
+.hq-phone:hover, .hq-directory-link:hover, .hq-stage a:hover { text-decoration:underline; }
+.hq-stage { display:grid; gap:clamp(.9rem,2vw,1.8rem); border-radius:22px; padding:clamp(1.2rem,2.15vw,2rem); color:#39303d; background: radial-gradient(ellipse at 5% 100%,#f9bf96 0%,transparent 58%), radial-gradient(ellipse at 96% 0%,#c5b4ed 0%,transparent 64%), #f2dae1; border:1px solid rgb(80 60 85 / 10%); }
+.hq-stage-title,.hq-stage figcaption { display:flex; align-items:center; justify-content:space-between; gap:.6rem; }
+.hq-stage-title { font-size:.83rem; font-weight:650; }
+.hq-stage-title span:last-child { font-weight:450; }
+.hq-window { display:block; overflow:hidden; border-radius:12px; border:1px solid #69607445; box-shadow:0 16px 26px -14px #3e294f65; }
+.hq-window img { width:100%; height:auto; }
+.hq-stage figcaption { font-size:.75rem; }
+.hq-stage figcaption a { display:inline-flex; align-items:center; gap:.4rem; font-weight:600; padding-block:.3rem; }
+.hq-metrics { display:grid; grid-template-columns:1.35fr repeat(3,1fr); align-items:center; gap:1rem; margin-top:clamp(2.5rem,5vw,5rem); border-block:1px solid var(--color-border); padding-block:1.55rem; }
+.hq-metrics p { font-size:.85rem; font-weight:600; }
+.hq-metrics small { display:block; margin-top:.25rem; color:var(--color-muted); font-size:.76rem; font-weight:400; }
+.hq-metrics div { border-left:1px solid var(--color-border); padding-left:clamp(1rem,3vw,3rem); }
+.hq-metrics strong,.hq-metrics span { display:block; }
+.hq-metrics strong { font-size:clamp(1.5rem,2.6vw,2.3rem); letter-spacing:-.055em; font-weight:590; line-height:1.15; }
+.hq-metrics span { color:var(--color-muted); font-size:.82rem; margin-top:.25rem; }
+.hq-directory-heading { display:flex; justify-content:space-between; align-items:end; gap:2rem; }
+.hq-directory-heading > p { max-width:30rem; color:var(--color-muted); line-height:1.6; }
+.hq-kicker { font-size:.78rem; font-weight:650; color:#70519a; margin-bottom:.6rem; }
+.hq-directory-heading h2 { font-size:clamp(2rem,4vw,3.75rem); line-height:1.05; letter-spacing:-.055em; }
+@media (prefers-reduced-motion: no-preference) {
+  .hq-roster li img { transition: transform .25s; transform-origin: 50% 85%; }
+  .hq-roster li:hover img { transform: rotate(-7deg) translateY(-3px); }
+}
+.hq-roster { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:3.5rem; margin-top:2rem; }
+.hq-roster li { display:flex; align-items:center; gap:1.1rem; padding:1.35rem .35rem; border-top:1px solid var(--color-border); }
+.hq-roster img { width:3rem; flex-shrink:0; filter:drop-shadow(0 4px 3px #302a4014); }
+.hq-roster h3 { font-size:1.05rem; font-weight:640; letter-spacing:-.02em; }
+.hq-roster p { color:var(--color-muted); font-size:.91rem; line-height:1.5; margin-top:.2rem; }
+.hq-directory-link { display:inline-flex; align-items:center; gap:.6rem; color:var(--color-primary); margin-top:.75rem; min-height:44px; font-weight:600; }
+@media (max-width: 900px) {
+  .hq-intro { grid-template-columns: 1fr; gap:1.6rem; }
+  .hq-copy h1 { font-size:clamp(3.1rem,8vw,4.8rem); }
+  .hq-copy > p { max-width:38rem; }
+  .hq-metrics { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .hq-metrics p { grid-column:1/-1; }
+  .hq-metrics p small { display:inline; margin-left:.5rem; }
+  .hq-metrics div:nth-child(2) { border-left:0; padding-left:0; }
+}
+@media (max-width: 620px) {
+  .hq-home { padding-top:6.1rem; }
+  .hq-copy h1 { margin-top:1rem; }
+  .hq-actions { margin-top:1rem; }
+  .hq-stage { padding:1rem; gap:.8rem; border-radius:16px; }
+  .hq-directory-heading { display:grid; gap:1rem; }
+  .hq-roster { grid-template-columns:1fr; }
+  .hq-metrics { gap:.6rem; padding-block:1.1rem; }
+  .hq-metrics p small { display:block; margin-left:0; }
+  .hq-metrics span,.hq-stage figcaption { font-size:.72rem; }
+}
+
+.hq-role-mark { display:inline-grid; place-items:center; width:3rem; height:3rem; position:relative; flex:none; vertical-align:middle; }
+.hq-role-mark-sm { width:2.5rem; height:2.5rem; }
+.hq-role-mark-lg { width:3.5rem; height:3.5rem; }
+.hq-role-mark img { height:100%; width:100%; }
+.hq-role-tool { position:absolute; bottom:0; right:-.14em; display:grid; place-items:center; width:43%; height:43%; border-radius:50%; color:var(--color-foreground); background:var(--color-surface); border:1px solid var(--color-border); }
+.hq-role-tool svg { width:73%; height:73%; }
+.hq-stage figcaption .hq-handoff { display:inline-flex; align-items:center; gap:.3rem; font-weight:600; }
+.hq-stage figcaption a,.hq-phone,.hq-header button { min-height:44px; }
+.hq-header button { min-width:44px; }
+.hq-home h1 { letter-spacing:-.055em; }
+@media (prefers-reduced-transparency: reduce) { .hq-header { background:var(--color-background); backdrop-filter:none; } }
+@media (max-width:380px) { .hq-copy h1 { font-size:clamp(2.45rem,11vw,3rem); } }

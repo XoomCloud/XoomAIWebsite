@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowRight, ArrowLeft, RotateCcw, CheckCircle2 } from "lucide-react";
+import { ArrowRight, ArrowLeft, RotateCcw, CheckCircle2 } from "@/components/workspace-symbols";
 import { Button } from "@/components/ui/button";
 import { Input, Label } from "@/components/ui/input";
 import { CTAButton } from "@/components/cta-button";

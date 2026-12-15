@@ -1,5 +1,6 @@
+import Image from "next/image";
 import type { ReactNode } from "react";
-import { Badge } from "@/components/ui/badge";
+
 import { CTAButton } from "@/components/cta-button";
 import { Reveal } from "@/components/motion/reveal";
 
@@ -26,7 +27,7 @@ export function InnerHero({
 }) {
   const copy = (
     <Reveal className="max-w-3xl">
-      <Badge>{eyebrow}</Badge>
+      <div className="flex flex-wrap items-center gap-3"><Image src="/images/xoomhq/hq-robot-headphones.webp" width={36} height={36} alt="XoomHQ" className="rounded-xl" /><span className="text-sm font-semibold">{eyebrow}</span></div>
       <h1 className="mt-5 font-display text-4xl font-bold leading-[1.08] md:text-5xl lg:text-[3.25rem]">
         {title}
       </h1>
@@ -43,8 +44,7 @@ export function InnerHero({
   );
 
   return (
-    <section className="relative overflow-hidden">
-      <div className="glow-radial pointer-events-none absolute inset-x-0 -top-10 h-80" aria-hidden />
+    <section className="hq-inner relative overflow-hidden">
       <div className="container-xa relative pb-12 pt-8 md:pt-10">
         {aside ? (
           <div className="grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr]">

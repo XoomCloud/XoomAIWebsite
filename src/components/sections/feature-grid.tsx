@@ -28,10 +28,10 @@ export function FeatureGrid({
 
   return (
     <RevealGroup className={cn("grid gap-5", cols)}>
-      {features.map((f, i) => (
+      {features.map((f) => (
         <motion.div key={f.title} variants={revealItem}>
           <Card className="group h-full hover:-translate-y-1.5 hover:shadow-[0_28px_60px_-32px_rgba(124,58,237,0.4)]">
-            <IconBadge name={f.icon} index={i} className="transition-transform duration-300 group-hover:scale-105" />
+            <IconBadge name={f.icon} className="transition-transform duration-300 group-hover:scale-105" />
             <CardTitle className="mt-5">{f.title}</CardTitle>
             <CardDescription>{f.description}</CardDescription>
           </Card>

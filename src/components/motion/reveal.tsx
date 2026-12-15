@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, type Variants } from "framer-motion";
+import { motion, useReducedMotion, type Variants } from "framer-motion";
 import * as React from "react";
 
 const variants: Variants = {
@@ -12,7 +12,7 @@ const variants: Variants = {
   }),
 };
 
-/** Subtle scroll-reveal wrapper. Respects reduced-motion via CSS overrides. */
+/** Subtle scroll-reveal wrapper. Shows content immediately when reduced motion is requested. */
 export function Reveal({
   children,
   className,
@@ -25,11 +25,12 @@ export function Reveal({
   as?: "div" | "section" | "li" | "article";
 }) {
   const MotionTag = motion[as];
+  const reduceMotion = useReducedMotion();
   return (
     <MotionTag
       className={className}
       variants={variants}
-      initial="hidden"
+      initial={reduceMotion ? false : "hidden"}
       whileInView="show"
       viewport={{ once: true, margin: "-80px" }}
       custom={delay}
@@ -47,10 +48,11 @@ export function RevealGroup({
   children: React.ReactNode;
   className?: string;
 }) {
+  const reduceMotion = useReducedMotion();
   return (
     <motion.div
       className={className}
-      initial="hidden"
+      initial={reduceMotion ? false : "hidden"}
       whileInView="show"
       viewport={{ once: true, margin: "-60px" }}
       transition={{ staggerChildren: 0.07 }}

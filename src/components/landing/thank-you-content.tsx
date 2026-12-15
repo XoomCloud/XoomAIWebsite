@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import Script from "next/script";
 import { motion, useReducedMotion } from "framer-motion";
-import { CalendarClock, Mail, Phone, ArrowUpRight } from "lucide-react";
+import { CalendarClock, Mail, Phone, ArrowUpRight } from "@/components/workspace-symbols";
 import { SITE } from "@/lib/site";
 import { BookingLeadTracker } from "./booking-lead-tracker";
 

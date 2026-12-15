@@ -1,4 +1,4 @@
-import { Plug } from "lucide-react";
+import { Plug } from "@/components/workspace-symbols";
 import { Reveal } from "@/components/motion/reveal";
 
 /** Logo-free integration chips (no third-party trademark assets required). */

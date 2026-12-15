@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowDown, ArrowRight, ArrowUpRight, AudioLines, Brain, Check, Fingerprint, GitBranch, Mic, ShieldCheck, Sparkles } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUpRight, AudioLines, Brain, Check, Fingerprint, GitBranch, Mic, ShieldCheck, Sparkles } from "@/components/workspace-symbols";
 import { SITE } from "@/lib/site";
 import { DayExplorer, FieldyBookingLink, ProductFilm } from "./fieldy-interactions";
 import styles from "./fieldy.module.css";

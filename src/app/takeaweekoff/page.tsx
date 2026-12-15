@@ -1,6 +1,7 @@
+import { EmployeeAvatar } from "@/components/icon-badge";
 import type { Metadata } from "next";
 import Image from "next/image";
-import { ArrowDown, ArrowRight, ArrowUpRight, Check, CheckCheck, Clock3, FileCheck2, FileText, Headset, Layers3, LockKeyhole, Mail, Phone, Settings2, ShieldCheck, Workflow } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUpRight, Check, CheckCheck, Clock3, LockKeyhole, Mail, Phone, Settings2, ShieldCheck } from "@/components/workspace-symbols";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { SITE } from "@/lib/site";
 import { CampaignFooter, CampaignHeader } from "./campaign-chrome";
@@ -26,9 +27,9 @@ export const metadata: Metadata = {
 };
 
 const roles = [
-  { icon: Headset, title: "The enquiries that can’t wait.", role: "Sales & Customer Service", description: "Answer enquiries, qualify leads and follow up while your team gets on with the day.", tasks: "Calls · Email · Lead follow-up" },
-  { icon: FileText, title: "The admin that never ends.", role: "Administration & Accounts", description: "Prepare documents, process invoices and keep the everyday paperwork moving.", tasks: "Documents · Invoices · Records" },
-  { icon: Workflow, title: "The handovers that slow you down.", role: "Operations & Coordination", description: "Update your CRM, connect workflows and move information between your systems.", tasks: "CRM · Scheduling · Workflows" },
+  { avatar: "sales" as const, title: "The enquiries that can’t wait.", role: "Sales & Customer Service", description: "Answer enquiries, qualify leads and follow up while your team gets on with the day.", tasks: "Calls · Email · Lead follow-up" },
+  { avatar: "assistant" as const, title: "The admin that never ends.", role: "Administration & Accounts", description: "Prepare documents, process invoices and keep the everyday paperwork moving.", tasks: "Documents · Invoices · Records" },
+  { avatar: "operations" as const, title: "The handovers that slow you down.", role: "Operations & Coordination", description: "Update your CRM, connect workflows and move information between your systems.", tasks: "CRM · Scheduling · Workflows" },
 ];
 
 const faqs = [
@@ -73,9 +74,9 @@ export default function TakeAWeekOffPage() {
             <p>When every task routes back to you, growth hits a bottleneck. XoomAgent™ takes on repeatable roles across the tools your team already uses.</p>
           </div>
           <div className={styles.roleGrid}>
-            {roles.map(({ icon: Icon, title, role, description, tasks }, index) => (
+            {roles.map(({ avatar, title, role, description, tasks }, index) => (
               <article className={styles.roleCard} key={role} data-campaign-reveal>
-                <div className={styles.roleTop}><Icon size={27} strokeWidth={1.5} aria-hidden="true" /><span>0{index + 1}</span></div>
+                <div className={styles.roleTop}><EmployeeAvatar team={avatar} size={48} /><span>0{index + 1}</span></div>
                 <h3>{title}</h3><p>{description}</p>
                 <div className={styles.roleBottom}><strong>{role}</strong><span>{tasks}</span></div>
               </article>
@@ -97,7 +98,7 @@ export default function TakeAWeekOffPage() {
               <p className={styles.clientName}>Pure Private Wealth</p>
               <h3>A week of preparation.<br />Back in about an hour.</h3>
               <p>SOA preparation previously took more than a week. A XoomAgent™ in a paraplanner role brought the firm’s information and templates into the preparation workflow.</p>
-              <div className={styles.roleTag}><FileCheck2 size={18} aria-hidden="true" /> Paraplanner XoomAgent™</div>
+              <div className={styles.roleTag}><EmployeeAvatar team="accounts" size={32} /> Paraplanner XoomAgent™</div>
               <p className={styles.caseDetail}>Controlled access to systems, files, meeting transcripts and templates.</p>
             </div>
             <div className={styles.financeResult}>
@@ -114,7 +115,7 @@ export default function TakeAWeekOffPage() {
               <p className={styles.clientName}>Stirling Supports</p>
               <h3>Less chasing notes.<br />More time accounted for.</h3>
               <p>Missing or incomplete shift notes created a constant admin backlog. A XoomAgent™ Practice Administration Officer followed up missing notes, helped staff turn their notes into descriptions and verified shift-time entries.</p>
-              <div className={styles.roleTag}><FileText size={18} aria-hidden="true" /> Practice Administration XoomAgent™</div>
+              <div className={styles.roleTag}><EmployeeAvatar team="assistant" size={32} /> Practice Administration XoomAgent™</div>
             </div>
             <div className={styles.ndisResults}>
               <div><strong>25–30 <small>hrs</small></strong><p>Administrative time saved every week</p></div>
@@ -124,9 +125,9 @@ export default function TakeAWeekOffPage() {
           <article className={styles.constructionCase} data-campaign-reveal>
             <div><p className={styles.caseLabel}>CONSTRUCTION <span>WORKFLOW EXAMPLE</span></p><p className={styles.clientName}>Elite Structures</p><h3>Two roles.<br />One connected workflow.</h3><p>A XoomAgent™ Project Administrator assisted with RFIs, variations, meeting minutes and client correspondence, collaborating with a XoomAgent™ Project Coordinator.</p></div>
             <div className={styles.collaborationDiagram} aria-label="XoomAgent Project Administrator collaborating with XoomAgent Project Coordinator on RFIs, variations, minutes and correspondence">
-              <div className={styles.diagramRole}><FileText size={23} aria-hidden="true" /><span>Project<br /><strong>Administrator</strong></span></div>
+              <div className={styles.diagramRole}><EmployeeAvatar team="assistant" size={32} /><span>Project<br /><strong>Administrator</strong></span></div>
               <div className={styles.diagramConnection}><span /><ArrowRight size={18} aria-hidden="true" /><span /></div>
-              <div className={styles.diagramRole}><Layers3 size={23} aria-hidden="true" /><span>Project<br /><strong>Coordinator</strong></span></div>
+              <div className={styles.diagramRole}><EmployeeAvatar team="operations" size={32} /><span>Project<br /><strong>Coordinator</strong></span></div>
               <p>RFIs <span>·</span> Variations <span>·</span> Minutes <span>·</span> Correspondence</p>
             </div>
           </article>

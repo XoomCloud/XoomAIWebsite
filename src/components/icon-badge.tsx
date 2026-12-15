@@ -1,49 +1,39 @@
+import Image from "next/image";
 import { Icon, type IconName } from "@/components/icon";
 import { cn } from "@/lib/utils";
 
-type Tone = "cyan" | "violet" | "magenta";
+// The same department keeps its colour and face across the directory, demos and campaigns.
+const teams = {
+  sales: ["TrendingUp", "Target", "UserCheck", "Home", "ShoppingCart", "Rocket"],
+  support: ["Headphones", "Phone", "PhoneCall", "MessageSquare", "HeartPulse", "Stethoscope", "UtensilsCrossed"],
+  assistant: ["Briefcase", "Mail", "Inbox", "FileText", "Calendar", "Clock", "ClipboardList", "CalendarClock", "AlarmClock", "Mailbox"],
+  accounts: ["Banknote", "Receipt", "BarChart3", "LineChart", "Gauge"],
+  operations: ["Workflow", "Network", "Truck", "HardHat", "Building", "Building2", "Layers", "Boxes", "Plug", "Settings", "RefreshCw", "Zap"],
+  marketing: ["Sparkles", "Globe"],
+  people: ["Users", "GraduationCap"],
+  knowledge: ["BookOpen", "Database", "Search", "FileSearch", "Scale", "Brain", "Gavel"],
+  chief: ["ShieldCheck", "Server", "Cpu", "Bot", "EyeOff", "KeyRound", "Lock", "FileCheck2"],
+} as const satisfies Record<string, readonly IconName[]>;
 
-const TONES: Tone[] = ["violet", "cyan", "magenta"];
+type Team = keyof typeof teams;
+const department = new Map<IconName, Team>();
+for (const team of Object.keys(teams) as Team[]) {
+  for (const name of teams[team]) department.set(name, team);
+}
 
-const toneStyles: Record<Tone, { fill: string; text: string; node: string; ring: string }> = {
-  cyan: { fill: "bg-[#06b6d4]/8", text: "text-[#0891b2]", node: "bg-[#06b6d4]", ring: "ring-[#06b6d4]/25" },
-  violet: { fill: "bg-[#7c3aed]/8", text: "text-[#7c3aed]", node: "bg-[#7c3aed]", ring: "ring-[#7c3aed]/25" },
-  magenta: { fill: "bg-[#c026d3]/8", text: "text-[#c026d3]", node: "bg-[#c026d3]", ring: "ring-[#c026d3]/25" },
-};
+export function EmployeeAvatar({ team, size = 40, className }: { team: Team; size?: number; className?: string }) {
+  return <Image src={`/images/xoomhq/roles/${team}.svg`} width={size} height={size} alt="" className={className} />;
+}
 
-/**
- * Branded icon tile. Echoes the XOOM logo's angular bracket + node motif:
- * a clipped corner, a gradient hairline, thin-stroke icon and a brand node dot.
- * Tone cycles by `index` so grids never read as a uniform default-icon wall.
- */
-export function IconBadge({
-  name,
-  tone,
-  index = 0,
-  size = "md",
-  className,
-}: {
+export function IconBadge({ name, size = "md", className }: {
   name: IconName;
-  tone?: Tone;
-  index?: number;
   size?: "sm" | "md" | "lg";
   className?: string;
 }) {
-  const t = toneStyles[tone ?? TONES[index % TONES.length]];
-  const box = size === "lg" ? "size-14" : size === "sm" ? "size-10" : "size-12";
-  const glyph = size === "lg" ? "size-6" : "size-5";
-
   return (
-    <span className={cn("icon-badge rounded-[14px]", box, className)}>
-      {/* angular clipped tile with a tone hairline */}
-      <span
-        className={cn("absolute inset-0 rounded-[14px] ring-1 ring-inset", t.fill, t.ring)}
-        style={{ clipPath: "polygon(0 0, 100% 0, 100% calc(100% - 11px), calc(100% - 11px) 100%, 0 100%)" }}
-        aria-hidden
-      />
-      {/* brand node dot (logo motif) */}
-      <span className={cn("absolute -left-0.5 -top-0.5 size-2 rounded-full ring-2 ring-[var(--color-surface)]", t.node)} aria-hidden />
-      <Icon name={name} className={cn("relative z-10 [stroke-width:1.6]", glyph, t.text)} />
+    <span aria-hidden="true" className={cn("hq-role-mark", `hq-role-mark-${size}`, className)}>
+      <EmployeeAvatar team={department.get(name) ?? "chief"} size={48} />
+      <span className="hq-role-tool"><Icon name={name} /></span>
     </span>
   );
 }

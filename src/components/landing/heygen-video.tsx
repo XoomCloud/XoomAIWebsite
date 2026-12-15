@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import Image from "next/image";
-import { Play } from "lucide-react";
+import { Play } from "@/components/workspace-symbols";
 
 /**
  * HeyGen embedded video behind a lightweight poster. The HeyGen player (and its

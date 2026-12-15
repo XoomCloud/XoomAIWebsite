@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import Image from "next/image";
-import { Phone } from "lucide-react";
+import { Phone } from "@/components/workspace-symbols";
 import { SITE } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
@@ -20,7 +20,7 @@ export function LandingNav() {
     <header
       className={cn(
         "fixed inset-x-0 top-0 z-50 transition-all duration-300",
-        scrolled ? "border-b border-border bg-[#06070b]/85 backdrop-blur-xl" : "border-b border-transparent",
+        scrolled ? "border-b border-border bg-background/95 backdrop-blur-xl" : "border-b border-transparent",
       )}
     >
       <div className="container-xa flex h-16 items-center justify-between">
@@ -38,7 +38,7 @@ export function LandingNav() {
           </a>
           <a
             href="#book"
-            className="inline-flex items-center rounded-full bg-gradient-to-r from-[#6d3bf5] to-[#0891b2] px-4 py-2 text-sm font-semibold text-white shadow-[0_8px_24px_-10px_rgba(34,211,238,0.6)] transition-transform hover:-translate-y-0.5"
+            className="inline-flex items-center rounded-full bg-[#513779] px-4 py-2 text-sm font-semibold text-white shadow-[0_8px_24px_-10px_rgba(34,211,238,0.6)] transition-transform hover:-translate-y-0.5"
           >
             Book Free Session
           </a>

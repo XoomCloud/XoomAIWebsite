@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "@/components/workspace-symbols";
 
 export function FieldyTeaser() {
   return <section className="container-xa pb-16 md:pb-24" aria-labelledby="fieldy-teaser-title">

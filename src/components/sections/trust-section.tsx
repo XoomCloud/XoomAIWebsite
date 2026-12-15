@@ -26,7 +26,7 @@ export function TrustSection() {
           {PILLARS.map((p, i) => (
             <Reveal key={p.title} delay={i}>
               <div className="card-surface h-full rounded-2xl p-6">
-                <IconBadge name={p.icon} index={i} />
+                <IconBadge name={p.icon} />
                 <h3 className="mt-4 font-display text-lg font-semibold">{p.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted">{p.body}</p>
               </div>

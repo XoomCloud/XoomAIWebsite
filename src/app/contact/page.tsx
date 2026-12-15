@@ -8,7 +8,7 @@ import { Reveal } from "@/components/motion/reveal";
 import { CTAButton } from "@/components/cta-button";
 import { Badge } from "@/components/ui/badge";
 import { SITE } from "@/lib/site";
-import { Phone, Mail, CalendarClock, ShieldCheck, MapPin } from "lucide-react";
+import { Phone, Mail, CalendarClock, ShieldCheck, MapPin } from "@/components/workspace-symbols";
 
 export const metadata: Metadata = {
   title: "Contact XoomAI | Book a Free AI Workflow Audit | Australia",

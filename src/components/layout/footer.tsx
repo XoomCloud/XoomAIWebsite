@@ -1,16 +1,16 @@
 import Link from "next/link";
 import Image from "next/image";
-import { Phone, Mail, ShieldCheck } from "lucide-react";
+import { Phone, Mail, ShieldCheck } from "@/components/workspace-symbols";
 import { SITE, SERVICES_NAV, INDUSTRIES_NAV } from "@/lib/site";
 import { CTAButton } from "@/components/cta-button";
 
-export function Footer() {
+export function Footer({ showInvitation = true }: { showInvitation?: boolean }) {
   const year = new Date().getFullYear();
   return (
-    <footer className="on-dark relative mt-24 border-t border-border">
+    <footer className="hq-footer relative mt-8 border-t border-border">
       <div className="container-xa py-16">
         {/* CTA strip */}
-        <div className="ring-gradient mb-16 overflow-hidden rounded-3xl bg-gradient-to-br from-surface-2 to-surface p-8 md:p-12">
+        {showInvitation && <div className="ring-gradient mb-16 overflow-hidden rounded-3xl bg-gradient-to-br from-surface-2 to-surface p-8 md:p-12">
           <div className="glow-radial pointer-events-none absolute inset-0" aria-hidden />
           <div className="relative flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
             <div>
@@ -32,6 +32,7 @@ export function Footer() {
           </div>
         </div>
 
+        }
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-5">
           <div className="lg:col-span-2">
             <Link href="/" className="inline-flex items-center" aria-label="XoomAI home">
@@ -60,7 +61,7 @@ export function Footer() {
             </div>
           </div>
 
-          <nav aria-label="Services">
+          <nav id="services" className="scroll-mt-24" aria-label="Services">
             <h3 className="text-sm font-semibold text-foreground">Services</h3>
             <ul className="mt-4 space-y-2.5 text-sm">
               <li>

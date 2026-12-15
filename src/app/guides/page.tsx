@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Download, ExternalLink, FileText, MessageSquareText, ShieldCheck, Workflow } from "lucide-react";
+import { Download, ExternalLink, FileText, MessageSquareText, ShieldCheck, Workflow } from "@/components/workspace-symbols";
 import { Badge } from "@/components/ui/badge";
 import { Reveal } from "@/components/motion/reveal";
 import { Section } from "@/components/sections/section";

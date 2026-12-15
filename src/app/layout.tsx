@@ -1,25 +1,12 @@
 import type { Metadata } from "next";
 import Script from "next/script";
-import { Inter, Space_Grotesk } from "next/font/google";
 import "./globals.css";
+
 import { SITE } from "@/lib/site";
 import { ChromeGate } from "@/components/layout/chrome-gate";
 import { Analytics } from "@/components/analytics";
 import { MetaPixel } from "@/components/meta-pixel";
 import { JsonLd, organizationSchema, professionalServiceSchema } from "@/components/seo/json-ld";
-
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const spaceGrotesk = Space_Grotesk({
-  variable: "--font-space-grotesk",
-  subsets: ["latin"],
-  display: "swap",
-  weight: ["400", "500", "600", "700"],
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
@@ -61,7 +48,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en-AU" className={`${inter.variable} ${spaceGrotesk.variable} h-full`} suppressHydrationWarning>
+    <html lang="en-AU" className="h-full" suppressHydrationWarning>
       <body className="flex min-h-full flex-col">
         <a
           href="#main"

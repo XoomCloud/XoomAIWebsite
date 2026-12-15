@@ -14,7 +14,7 @@ import { JsonLd, serviceSchema, breadcrumbSchema } from "@/components/seo/json-l
 import Link from "next/link";
 import Script from "next/script";
 import { SITE } from "@/lib/site";
-import { Clock, Zap, Brain, Check } from "lucide-react";
+import { Clock, Zap, Brain, Check } from "@/components/workspace-symbols";
 
 const URL = "/chatgpt";
 
@@ -72,8 +72,8 @@ const faqs = [
 
 export default function ChatgptLandingPage() {
   return (
-    <div className="on-dark relative min-h-screen">
-      <div className="fixed inset-0 -z-10 bg-[#06070b]" aria-hidden />
+    <div className="relative min-h-screen bg-background">
+      <div className="fixed inset-0 -z-10 bg-background" aria-hidden />
       <LandingNav />
       <LandingHero
         badge="Beyond the chat window · for Australian businesses"
@@ -191,11 +191,11 @@ export default function ChatgptLandingPage() {
             <div className="pointer-events-none absolute left-0 right-0 top-7 hidden h-px bg-gradient-to-r from-transparent via-primary/40 to-transparent md:block" aria-hidden />
             {steps.map((s, i) => (
               <Reveal key={s.title} delay={i} className="relative">
-                <div className="relative z-10 grid size-14 place-items-center rounded-2xl border border-border bg-[#0d1018] font-display text-lg font-bold text-primary ring-1 ring-inset ring-primary/25">
+                <div className="relative z-10 grid size-14 place-items-center rounded-2xl border border-border bg-surface font-display text-lg font-bold text-primary ring-1 ring-inset ring-primary/25">
                   {String(i + 1).padStart(2, "0")}
                 </div>
                 <div className="mt-4 flex items-center gap-2">
-                  <IconBadge name={s.icon} index={i} size="sm" />
+                  <IconBadge name={s.icon} size="sm" />
                   <h3 className="font-display text-lg font-semibold text-foreground">{s.title}</h3>
                 </div>
                 <p className="mt-2 text-sm leading-relaxed text-muted">{s.body}</p>

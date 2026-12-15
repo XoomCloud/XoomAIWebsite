@@ -1,25 +1,19 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { WorkspaceTour } from "@/components/sections/project-workspace";
+import { ComputerFeature, TrainingAndApps } from "@/components/sections/workspace-tour";
 import { HeroV2 } from "@/components/sections/hero-v2";
-import { FieldyTeaser } from "@/components/sections/fieldy-teaser";
 import { Section, SectionHeading } from "@/components/sections/section";
-import { FeatureGrid } from "@/components/sections/feature-grid";
+import Image from "next/image";
 import { CardGrid, type LinkCard } from "@/components/sections/card-grid";
 import { ProcessTimeline } from "@/components/sections/process-timeline";
 import { TrustSection } from "@/components/sections/trust-section";
 import { TestimonialCard } from "@/components/sections/testimonial";
-import { Integrations } from "@/components/sections/integrations";
-import { ImageFeature } from "@/components/sections/image-feature";
+import { IntegrationMap } from "@/components/sections/integration-map";
 import { FAQ } from "@/components/sections/faq";
 import { CTABlock } from "@/components/sections/cta-block";
-import { Reveal } from "@/components/motion/reveal";
-import { CTAButton } from "@/components/cta-button";
-import { Badge } from "@/components/ui/badge";
 import { industries } from "@/content/industries";
-import { services } from "@/content/services";
 import { JsonLd, productSchema } from "@/components/seo/json-ld";
-import { TRUST_POINTS } from "@/lib/site";
-import { Check } from "lucide-react";
 
 export const metadata: Metadata = {
   title: { absolute: "AI Automation Australia | Deploy Your First AI Employee | XoomAI" },
@@ -38,6 +32,8 @@ const capabilities = [
   { icon: "Users" as const, title: "HR & Recruitment", description: "Screens applicants, runs consistent onboarding and answers routine people questions." },
   { icon: "BookOpen" as const, title: "Knowledge Assistant", description: "Answers staff questions from your documents, SOPs and policies — accurately and on brand." },
 ];
+
+const roleAvatars = ["sales", "support", "assistant", "accounts", "operations", "marketing", "people", "knowledge"];
 
 const processSteps = [
   { title: "Audit", description: "We map your workflows and find the highest-impact automation opportunities in a free AI Workflow Audit." },
@@ -63,76 +59,31 @@ const industryCards: LinkCard[] = industries.map((i) => ({
   icon: i.icon,
 }));
 
-const serviceCards: LinkCard[] = services.map((s) => ({
-  title: s.nav,
-  description: s.outcome,
-  href: `/${s.slug}`,
-  icon: s.deliverables[0]?.icon ?? "Sparkles",
-}));
-
 export default function HomePage() {
   return (
     <>
       <HeroV2 />
 
+      <WorkspaceTour />
+      <ComputerFeature />
+      <TrainingAndApps />
+      <IntegrationMap />
+
       <Section id="workforce">
-        <SectionHeading
-          eyebrow="Build Your AI Workforce"
-          title="The right AI Employees for the work that matters"
-          subtitle="Don't settle for one do-everything bot. Choose the roles you need — each a purpose-built AI Employee with its own position description, working 24/7 inside the tools you already use."
-        />
-        <div className="mt-12">
-          <FeatureGrid features={capabilities} columns={4} />
-        </div>
-        <div className="mt-8 text-center">
-          <Link href="/xoomagent" className="text-sm font-medium text-primary hover:underline">
-            Explore all 60 AI Employee roles across 10 categories →
-          </Link>
-        </div>
+        <div className="hq-directory-heading"><div><p className="hq-kicker">XoomAgent™ roles</p><h2>Who’s on your team?</h2></div><p>Start with the work that keeps landing on your desk. Each AI employee has a defined role and works in the tools your team already uses.</p></div>
+        <ul className="hq-roster">{capabilities.map((role, i) => <li key={role.title}><Image src={`/images/xoomhq/companions/${roleAvatars[i]}.svg`} width={52} height={52} alt="" /><div><h3>{role.title}</h3><p>{role.description}</p></div></li>)}</ul>
+        <Link href="/xoomagent" className="hq-directory-link">Explore all 60 AI employee roles →</Link>
       </Section>
 
-      <FieldyTeaser />
-
-      {/* Built for Australian SMBs */}
-      <Section className="pt-0">
-        <div className="ring-gradient relative overflow-hidden rounded-3xl">
-          <div className="relative grid gap-10 bg-gradient-to-br from-surface-2 to-surface p-8 md:grid-cols-2 md:p-12">
-            <div className="glow-radial pointer-events-none absolute inset-0 opacity-60" aria-hidden />
-            <Reveal className="relative">
-              <Badge variant="solid">Built for Australian SMBs</Badge>
-              <h2 className="mt-4 font-display text-3xl font-bold md:text-4xl">
-                Enterprise-grade AI, sized and priced for small business
-              </h2>
-              <p className="mt-4 text-muted">
-                You don&apos;t need an in-house data team or an enterprise budget. XoomAI delivers a fully
-                managed AI workforce on dedicated infrastructure — built and run by an Australian managed IT
-                and security provider, XoomCloud.
-              </p>
-              <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-                <CTAButton booking size="lg" eventLabel="smb_book_audit">
-                  Book a Free AI Workflow Audit
-                </CTAButton>
-                <CTAButton href="/ai-readiness" variant="outline" size="lg" eventLabel="smb_quiz">
-                  Take the AI Readiness Quiz
-                </CTAButton>
-              </div>
-            </Reveal>
-            <Reveal delay={1} className="relative">
-              <ul className="grid gap-3">
-                {TRUST_POINTS.map((point) => (
-                  <li key={point} className="flex items-start gap-3 rounded-xl border border-border bg-background/40 p-4">
-                    <Check className="mt-0.5 size-5 shrink-0 text-primary" aria-hidden />
-                    <span className="text-sm font-medium text-foreground">{point}</span>
-                  </li>
-                ))}
-              </ul>
-            </Reveal>
-          </div>
+      <section className="hq-client-band" aria-label="Pure Private Wealth client result">
+        <div className="container-xa">
+          <div><p>Pure Private Wealth</p><h2>The paperwork behind financial advice.</h2><p>Preparing a Statement of Advice used to take the firm more than a week. Its Paraplanner XoomAgent™ now brings the meeting notes, client files and templates together.</p></div>
+          <div><strong>About one hour</strong><span>SOA preparation at Pure Private Wealth</span><small>Client-reported outcome. Results vary by workflow.</small></div>
         </div>
-      </Section>
+      </section>
 
       {/* Industry selector */}
-      <Section id="industries" className="pt-0">
+      <Section id="industries">
         <SectionHeading
           eyebrow="By Industry"
           title="AI built for the way your industry works"
@@ -160,46 +111,7 @@ export default function HomePage() {
         </div>
       </Section>
 
-      {/* Services */}
-      <Section id="services" className="pt-0">
-        <SectionHeading
-          eyebrow="Services"
-          title="Strategy and integration that support the outcome"
-          subtitle="Every service exists to get XoomAgent™ delivering value in your business faster and more securely."
-        />
-        <div className="mt-12">
-          <CardGrid cards={serviceCards} columns={3} />
-        </div>
-      </Section>
-
-      {/* Human band — real people behind the AI */}
-      <Section>
-        <ImageFeature
-          image="/images/people/team-collab.jpg"
-          alt="The XoomAI team collaborating on an AI workforce deployment for an Australian business"
-          eyebrow="Real People, Real Support"
-          title="AI deployed and managed by an Australian team"
-          body="XoomAgent™ is the technology — but behind it is a real Australian team from XoomCloud who scope, build, secure and continuously improve your AI workforce. You're never handed a tool and left to figure it out."
-          points={[
-            "Australian-based, security-led specialists",
-            "Hands-on setup, integration and tuning",
-            "Ongoing monitoring & optimisation",
-            "A real person to call on 1300 040 225",
-          ]}
-          cta={{ label: "Book a Free AI Workflow Audit", booking: true }}
-        />
-      </Section>
-
       <TrustSection />
-
-      <Section className="pt-0">
-        <Integrations
-          items={[
-            "Microsoft 365", "Google Workspace", "HubSpot", "Salesforce", "SharePoint", "Outlook & Gmail",
-            "Xero / MYOB", "Calendars", "Websites", "Make.com", "Zapier", "REST APIs",
-          ]}
-        />
-      </Section>
 
       <Section className="pt-0">
         <TestimonialCard

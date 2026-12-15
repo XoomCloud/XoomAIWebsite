@@ -13,7 +13,7 @@ import { IconBadge } from "@/components/icon-badge";
 import { JsonLd, serviceSchema, breadcrumbSchema } from "@/components/seo/json-ld";
 import Link from "next/link";
 import { SITE } from "@/lib/site";
-import { Clock, Zap, Brain, Check } from "lucide-react";
+import { Clock, Zap, Brain, Check } from "@/components/workspace-symbols";
 
 const URL = "/youraiemployee";
 
@@ -37,9 +37,9 @@ export const metadata: Metadata = {
 };
 
 const benefits = [
-  { icon: Clock, title: "Works 24/7", body: "Answers enquiries, replies to email and completes tasks around the clock, including evenings, weekends and public holidays included." },
-  { icon: Zap, title: "Never Sleeps", body: "No sick days, no leave, no drop in output. Your AI employees show up every single day and never lets a task fall through the cracks." },
-  { icon: Brain, title: "Always Learning", body: "Trained on your business, they get sharper over time, learning your processes, tone and systems more with every task." },
+  { icon: Clock, title: "Work keeps moving", body: "Configured workflows can handle routine enquiries and administration beyond office hours, with exceptions escalated to your team." },
+  { icon: Zap, title: "Setup and management included", body: "XoomAI configures your roles, connects your systems, monitors performance and improves the workflows with you." },
+  { icon: Brain, title: "Your team stays in control", body: "Agree what each AI employee can access and which messages, documents or changes need human approval before action." },
 ];
 
 const steps = [
@@ -73,17 +73,17 @@ const faqs = [
   { q: "Is my business data secure?", a: "Yes. It runs on dedicated, isolated infrastructure with permissioned access and full audit trails, and your data is never used to train AI models. XoomAI is backed by XoomCloud, an Australian managed IT and security provider." },
   { q: "Do I need technical staff to run it?", a: "No. XoomAI builds, hosts, monitors and continuously improves your AI employees. You get the outcomes without needing developers in-house." },
   { q: "How much does it cost?", a: "It's designed to cost far less than a part-time hire, with pricing confirmed after your free strategy session once we understand the workflows you want automated." },
-  { q: "What size business is this for?", a: "It's built for Australian businesses with roughly 10 to 100 staff across professional services, trades, construction, accounting, legal, healthcare, manufacturing and retail." },
+  { q: "What size business is this for?", a: "It's best suited to established Australian businesses with 5+ staff and repeatable work across multiple systems, including professional services, trades, construction, accounting, legal, healthcare, manufacturing and retail." },
   { q: "What happens in the free strategy session?", a: "In a 45-minute call we map where AI employees would save you the most time and money, and outline a practical, secure plan. No obligation." },
   { q: "Is XoomAI Australian?", a: "Yes. Australian owned and operated, with Australian data handling and a Privacy Act first approach, backed by XoomCloud's managed IT and security expertise." },
 ];
 
 export default function YourAiEmployeePage() {
   return (
-    <div className="on-dark relative min-h-screen">
-      <div className="fixed inset-0 -z-10 bg-[#06070b]" aria-hidden />
+    <div className="relative min-h-screen bg-background">
+      <div className="fixed inset-0 -z-10 bg-background" aria-hidden />
       <LandingNav />
-      <LandingHero />
+      <LandingHero badge="Built for established Australian businesses" qualification="Best suited to established Australian businesses with 5+ staff and repeatable work across multiple systems. Your strategy session is free; our fully managed service is a paid engagement." />
 
       {/* Trusted by */}
       <section className="border-y border-border/60 py-10">
@@ -95,6 +95,92 @@ export default function YourAiEmployeePage() {
             {["OEMX Diesel", "Stirling Supports", "Avanti Book Keepers", "Acquira Wealth Partners", "Informed Design", "Elite Structures"].map((l) => (
               <span key={l} className="font-display text-sm font-semibold tracking-wide text-muted">{l}</span>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Approved client video testimonial */}
+      <section id="client-story" aria-labelledby="client-story-title" className="scroll-mt-24 py-14 md:py-20">
+        <div className="container-xa">
+          <div className="mx-auto grid max-w-5xl items-center gap-8 rounded-3xl border border-primary/20 bg-primary/[0.04] p-5 sm:p-8 md:grid-cols-[0.9fr_1.1fr] md:gap-12 md:p-10">
+            <figure className="mx-auto w-full max-w-[340px]">
+              <video
+                controls
+                playsInline
+                preload="none"
+                width={720}
+                height={1280}
+                poster="/images/testimonials/lucynda-mcdonald-stirling-supports.jpg"
+                aria-label="Video testimonial from Lucynda McDonald, Director of Stirling Supports"
+                aria-describedby="client-story-caption"
+                className="aspect-[9/16] w-full rounded-2xl bg-black shadow-2xl"
+              >
+                <source src="/videos/testimonials/lucynda-mcdonald-stirling-supports.mp4" type="video/mp4" />
+                Your browser does not support embedded video. <a href="/videos/testimonials/lucynda-mcdonald-stirling-supports.mp4">Watch Lucynda’s testimonial.</a>
+              </video>
+              <figcaption id="client-story-caption" className="mt-3 text-center text-xs text-muted">2-minute client testimonial · Captions included in the video</figcaption>
+            </figure>
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">Client story · Stirling Supports</p>
+              <h2 id="client-story-title" className="mt-4 font-display text-3xl font-semibold leading-tight text-foreground md:text-4xl">From days of invoicing to hours.</h2>
+              <p className="mt-5 text-base leading-relaxed text-muted">At Stirling Supports, Lucynda’s team generated 150–200 invoices a week. Hear how XoomAI helped with invoicing, enquiries, service agreements and business reporting.</p>
+              <blockquote className="mt-6 font-display text-xl font-medium leading-relaxed text-foreground">“What was taking me three to four days out of my week literally takes me three to four hours.”</blockquote>
+              <div className="mt-7 border-l-2 border-primary pl-4">
+                <p className="font-semibold text-foreground">Lucynda McDonald</p>
+                <p className="mt-1 text-sm text-muted">Director, Stirling Supports</p>
+              </div>
+              <p className="mt-5 text-xs leading-relaxed text-muted">Lucynda’s experience relates to Stirling Supports’ workflows. Outcomes vary by business and implementation.</p>
+              <Link href="#book" className="mt-8 inline-flex min-h-12 items-center justify-center rounded-full bg-primary px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-primary/85 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary">Explore AI employees for your business</Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* What it can do */}
+      <section className="py-16 md:py-24">
+        <div className="container-xa">
+          <SectionHeading eyebrow="Capabilities" title="What can your AI employees do?" subtitle="Start with the repeatable work slowing your team down. Expand as your business needs." />
+          <div className="mt-12">
+            <FeatureGrid features={capabilities} columns={4} />
+          </div>
+        </div>
+      </section>
+
+      {/* How it works */}
+      <section className="py-16 md:py-24">
+        <div className="container-xa">
+          <SectionHeading eyebrow="How it works" title="From first call to working AI employees" subtitle="A clear, managed path. We do the heavy lifting." />
+          <div className="relative mt-14 grid gap-6 md:grid-cols-4">
+            <div className="pointer-events-none absolute left-0 right-0 top-7 hidden h-px bg-gradient-to-r from-transparent via-primary/40 to-transparent md:block" aria-hidden />
+            {steps.map((s, i) => (
+              <Reveal key={s.title} delay={i} className="relative">
+                <div className="relative z-10 grid size-14 place-items-center rounded-2xl border border-border bg-surface font-display text-lg font-bold text-primary ring-1 ring-inset ring-primary/25">
+                  {String(i + 1).padStart(2, "0")}
+                </div>
+                <div className="mt-4 flex items-center gap-2">
+                  <IconBadge name={s.icon} size="sm" />
+                  <h3 className="font-display text-lg font-semibold text-foreground">{s.title}</h3>
+                </div>
+                <p className="mt-2 text-sm leading-relaxed text-muted">{s.body}</p>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Video */}
+      <section className="py-14 md:py-20">
+        <div className="container-xa">
+          <div className="mx-auto max-w-4xl">
+            <div className="mb-6 text-center">
+              <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-primary">
+                Watch
+              </span>
+              <h2 className="mt-2 font-display text-2xl font-semibold text-foreground md:text-3xl">
+                See your AI employees in action
+              </h2>
+            </div>
+            <HeyGenVideo src="https://app.heygen.com/embeds/623a4bff1b1d4d3d9e031a35fa81cf51" poster="https://dynamic.heygen.ai/aws_pacific/avatar_tmp/59ef09acf8284df287d5bcd2b861a1f4/v8SSJ5vUZ8jHvoHTlx9oJYWz9kxZbMF3z/623a4bff1b1d4d3d9e031a35fa81cf51.jpeg" title="XoomAI: meet your AI employees" />
           </div>
         </div>
       </section>
@@ -148,19 +234,18 @@ export default function YourAiEmployeePage() {
         </div>
       </section>
 
-      {/* Video */}
-      <section className="py-14 md:py-20">
+      {/* Integrations */}
+      <section className="py-16 md:py-24">
         <div className="container-xa">
-          <div className="mx-auto max-w-4xl">
-            <div className="mb-6 text-center">
-              <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-primary">
-                Watch
-              </span>
-              <h2 className="mt-2 font-display text-2xl font-semibold text-foreground md:text-3xl">
-                See your AI employees in action
-              </h2>
-            </div>
-            <HeyGenVideo src="https://app.heygen.com/embeds/623a4bff1b1d4d3d9e031a35fa81cf51" poster="https://dynamic.heygen.ai/aws_pacific/avatar_tmp/59ef09acf8284df287d5bcd2b861a1f4/v8SSJ5vUZ8jHvoHTlx9oJYWz9kxZbMF3z/623a4bff1b1d4d3d9e031a35fa81cf51.jpeg" title="XoomAI: meet your AI employees" />
+          <SectionHeading eyebrow="Integrations & control" title="Works inside the tools you already use" subtitle="We agree system access, approval points and escalation rules before deployment. Your team keeps control of decisions that matter." />
+          <div className="mx-auto mt-12 flex max-w-4xl flex-wrap justify-center gap-3">
+            {integrations.map((name, i) => (
+              <Reveal key={name} delay={i % 5}>
+                <span className="inline-flex items-center gap-2 rounded-full border border-border bg-white/[0.03] px-5 py-2.5 text-sm font-medium text-foreground shadow-[0_0_30px_-14px_rgba(34,211,238,0.6)] backdrop-blur-sm transition-colors hover:border-primary/40">
+                  <span className="size-1.5 rounded-full bg-primary" /> {name}
+                </span>
+              </Reveal>
+            ))}
           </div>
         </div>
       </section>
@@ -168,7 +253,7 @@ export default function YourAiEmployeePage() {
       {/* Benefits */}
       <section className="py-16 md:py-24">
         <div className="container-xa">
-          <SectionHeading eyebrow="Why AI employees" title="Always on. Always working. Always improving." />
+          <SectionHeading eyebrow="Why AI employees" title="Managed for you. Controlled by you." />
           <div className="mt-12 grid gap-5 md:grid-cols-3">
             {benefits.map((b, i) => {
               const Icon = b.icon;
@@ -188,61 +273,14 @@ export default function YourAiEmployeePage() {
         </div>
       </section>
 
-      {/* How it works */}
-      <section className="py-16 md:py-24">
-        <div className="container-xa">
-          <SectionHeading eyebrow="How it works" title="From first call to working AI employees" subtitle="A clear, managed path. We do the heavy lifting." />
-          <div className="relative mt-14 grid gap-6 md:grid-cols-4">
-            <div className="pointer-events-none absolute left-0 right-0 top-7 hidden h-px bg-gradient-to-r from-transparent via-primary/40 to-transparent md:block" aria-hidden />
-            {steps.map((s, i) => (
-              <Reveal key={s.title} delay={i} className="relative">
-                <div className="relative z-10 grid size-14 place-items-center rounded-2xl border border-border bg-[#0d1018] font-display text-lg font-bold text-primary ring-1 ring-inset ring-primary/25">
-                  {String(i + 1).padStart(2, "0")}
-                </div>
-                <div className="mt-4 flex items-center gap-2">
-                  <IconBadge name={s.icon} index={i} size="sm" />
-                  <h3 className="font-display text-lg font-semibold text-foreground">{s.title}</h3>
-                </div>
-                <p className="mt-2 text-sm leading-relaxed text-muted">{s.body}</p>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* ROI calculator */}
       <section className="py-16 md:py-24">
         <div className="container-xa">
-          <SectionHeading eyebrow="ROI Calculator" title="See what you're losing to repetitive work" subtitle="Move the sliders to estimate what AI employees could save you each year." />
-          <div className="mx-auto mt-12 max-w-4xl">
-            <RoiCalculator />
-          </div>
-        </div>
-      </section>
-
-      {/* What it can do */}
-      <section className="py-16 md:py-24">
-        <div className="container-xa">
-          <SectionHeading eyebrow="Capabilities" title="What can your AI employees do?" subtitle="One team. Every department covered." />
-          <div className="mt-12">
-            <FeatureGrid features={capabilities} columns={4} />
-          </div>
-        </div>
-      </section>
-
-      {/* Integrations */}
-      <section className="py-16 md:py-24">
-        <div className="container-xa">
-          <SectionHeading eyebrow="Integrations" title="Works inside the tools you already use" />
-          <div className="mx-auto mt-12 flex max-w-4xl flex-wrap justify-center gap-3">
-            {integrations.map((name, i) => (
-              <Reveal key={name} delay={i % 5}>
-                <span className="inline-flex items-center gap-2 rounded-full border border-border bg-white/[0.03] px-5 py-2.5 text-sm font-medium text-foreground shadow-[0_0_30px_-14px_rgba(34,211,238,0.6)] backdrop-blur-sm transition-colors hover:border-primary/40">
-                  <span className="size-1.5 rounded-full bg-primary" /> {name}
-                </span>
-              </Reveal>
-            ))}
-          </div>
+          <details className="mx-auto max-w-4xl rounded-2xl border border-border bg-white/[0.03] p-6 md:p-8">
+            <summary className="cursor-pointer font-display text-xl font-semibold text-foreground">Estimate the time your business could save</summary>
+            <p className="mt-4 text-sm leading-relaxed text-muted">Optional calculator: explore an estimate based on your own inputs. This is an illustration, not a quote or a guaranteed saving.</p>
+            <div className="mt-8"><RoiCalculator /></div>
+          </details>
         </div>
       </section>
 
@@ -264,6 +302,7 @@ export default function YourAiEmployeePage() {
                     then pick a time in our calendar. We&apos;ll map exactly where AI employees save you the
                     most time and money, with no obligation.
                   </p>
+                  <p className="mt-4 text-sm leading-relaxed text-muted">Best suited to established Australian businesses with 5+ staff and repeatable work across multiple systems. The session is free; XoomAI’s fully managed service is a paid engagement scoped to your business.</p>
                   <ol className="mt-6 space-y-2 text-sm text-foreground">
                     <li className="flex items-center gap-2.5">
                       <span className="grid size-6 shrink-0 place-items-center rounded-full bg-primary/15 text-xs font-semibold text-primary">1</span>

@@ -6,7 +6,7 @@ import { FAQ } from "@/components/sections/faq";
 import { CTABlock } from "@/components/sections/cta-block";
 import { Reveal } from "@/components/motion/reveal";
 import { Badge } from "@/components/ui/badge";
-import { Clock, ShieldCheck, Sparkles } from "lucide-react";
+import { Clock, ShieldCheck, Sparkles } from "@/components/workspace-symbols";
 
 export const metadata: Metadata = {
   title: "AI Readiness Quiz | How AI-Ready Is Your Australian Business? | XoomAI",

@@ -1,5 +1,6 @@
 "use client";
 
+import { EmployeeAvatar } from "@/components/icon-badge";
 import Image from "next/image";
 import { FormEvent, useMemo, useState } from "react";
 import css from "./page.module.css";
@@ -17,15 +18,15 @@ const PACKAGES = {
 };
 
 const roles = [
-  ["Sales Representative", "Qualifies leads, prepares follow-up and keeps CRM activity moving."],
-  ["Customer Service Rep", "Answers approved enquiries and escalates anything that needs a human."],
-  ["Executive Assistant", "Supports inboxes, calendars and the daily admin that slows teams down."],
-  ["Accounts Officer", "Assists with invoices, reconciliations and payment follow-up for review."],
-  ["Operations Coordinator", "Runs defined multi-step workflows across connected systems."],
-  ["Marketing Coordinator", "Drafts on-brand content, schedules campaigns and reports on activity."],
-  ["HR & Recruitment", "Supports candidate screening, onboarding and routine people questions."],
-  ["Knowledge Assistant", "Finds approved answers across documents, SOPs and policies."],
-];
+  ["sales", "Sales Representative", "Qualifies leads, prepares follow-up and keeps CRM activity moving."],
+  ["support", "Customer Service Rep", "Answers approved enquiries and escalates anything that needs a human."],
+  ["assistant", "Executive Assistant", "Supports inboxes, calendars and the daily admin that slows teams down."],
+  ["accounts", "Accounts Officer", "Assists with invoices, reconciliations and payment follow-up for review."],
+  ["operations", "Operations Coordinator", "Runs defined multi-step workflows across connected systems."],
+  ["marketing", "Marketing Coordinator", "Drafts on-brand content, schedules campaigns and reports on activity."],
+  ["people", "HR & Recruitment", "Supports candidate screening, onboarding and routine people questions."],
+  ["knowledge", "Knowledge Assistant", "Finds approved answers across documents, SOPs and policies."],
+] as const;
 
 const protections = [
   ["Registered opportunities", "Introduced accounts are recorded and associated with the referring MSP."],
@@ -231,7 +232,7 @@ export function PartnerPage() {
           <article className={styles.packageCard}><div><p className={styles.miniLabel}>Entry package</p><h3>AI Foundation</h3><p className={styles.employeeCount}>4 AI Employees</p></div><div className={styles.price}><strong>$1,399</strong><span>+ GST / month</span></div><ul><li>$3,000 + GST client onboarding</li><li>$1,000 paid upfront to the MSP</li><li>Four role-specific AI agents</li><li>Configured around priority tasks</li><li>Ongoing optimisation</li></ul></article>
           <article className={cx("packageCard", "featured")}><div className={styles.popular}>Typical client package</div><div><p className={styles.miniLabel}>Broader deployment</p><h3>AI Workforce</h3><p className={styles.employeeCount}>8 AI Employees</p></div><div className={styles.price}><strong>$2,399</strong><span>+ GST / month</span></div><ul><li>$5,000 + GST client onboarding</li><li>$2,000 paid upfront to the MSP</li><li>Eight role-specific AI agents</li><li>Cross-workflow deployment</li><li>Ongoing optimisation</li></ul></article>
         </div>
-        <div className={styles.roleGrid}>{roles.map(([title, body], i) => <article key={title}><span>{String(i + 1).padStart(2, "0")}</span><div><h3>{title}</h3><p>{body}</p></div></article>)}</div>
+        <div className={styles.roleGrid}>{roles.map(([team, title, body]) => <article key={title}><EmployeeAvatar team={team} size={40} /><div><h3>{title}</h3><p>{body}</p></div></article>)}</div>
         <p className={styles.roleDisclaimer}>Eight examples from a catalogue of 60 AI Employee roles. Final workforce composition, integrations and delivery scope are confirmed with each client.</p>
       </section>
 

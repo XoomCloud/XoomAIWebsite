@@ -1,3 +1,4 @@
+import { EmployeeAvatar, IconBadge } from "@/components/icon-badge";
 import type { Metadata } from "next";
 import { Breadcrumbs } from "@/components/seo/breadcrumbs";
 import { InnerHero } from "@/components/sections/inner-hero";
@@ -13,9 +14,9 @@ import { FAQ } from "@/components/sections/faq";
 import { CTABlock } from "@/components/sections/cta-block";
 import { Reveal } from "@/components/motion/reveal";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
-import { Icon, type IconName } from "@/components/icon";
+import type { IconName } from "@/components/icon";
 import { JsonLd, productSchema } from "@/components/seo/json-ld";
-import { Bot, ArrowRight, Check, X } from "lucide-react";
+import { ArrowRight, Check, X } from "@/components/workspace-symbols";
 
 export const metadata: Metadata = {
   title: "XoomAgent™ — Your Managed AI Employees for Australian Business",
@@ -112,7 +113,7 @@ export default function XoomAgentPage() {
             <div className="card-surface h-full rounded-2xl p-7">
               <h3 className="flex items-center gap-2 font-display text-lg font-semibold">
                 <span className="grid size-7 place-items-center rounded-lg bg-gradient-to-br from-primary to-accent text-primary-foreground">
-                  <Bot className="size-4" aria-hidden />
+                  <EmployeeAvatar team="chief" size={24} />
                 </span>
                 XoomAgent™
               </h3>
@@ -175,9 +176,7 @@ export default function XoomAgentPage() {
               <TabsContent key={c.value} value={c.value}>
                 <div className="card-surface rounded-2xl p-7 md:p-9">
                   <div className="flex items-center gap-3">
-                    <span className="grid size-11 place-items-center rounded-xl bg-primary/10 text-primary ring-1 ring-inset ring-primary/20">
-                      <Icon name={c.icon} className="size-5" />
-                    </span>
+                    <IconBadge name={c.icon} size="sm" />
                     <div>
                       <h3 className="font-display text-xl font-semibold">{c.label} AI Employees</h3>
                       <p className="text-sm text-muted">{c.roles.length} purpose-built {c.roles.length === 1 ? "role" : "roles"}</p>

@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { Check } from "lucide-react";
+import { Check } from "@/components/workspace-symbols";
 import { Badge } from "@/components/ui/badge";
 import { CTAButton } from "@/components/cta-button";
 import { Reveal } from "@/components/motion/reveal";
