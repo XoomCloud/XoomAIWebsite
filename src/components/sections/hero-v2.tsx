@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { CTAButton } from "@/components/cta-button";
 import { EmployeeAvatar } from "@/components/icon-badge";
-import { ArrowDown, ArrowRight, Check, Mail, MessageSquare } from "@/components/workspace-symbols";
+import { ArrowDown, ArrowRight, ArrowUpRight, Check, Mail, MessageSquare } from "@/components/workspace-symbols";
 import "./workspace-hero.css";
 
 const steps = ["Weekly summary", "Hand off to Sales", "Review the draft"];
@@ -65,6 +65,7 @@ export function HeroV2() {
             <h1>Your AI workforce.<br/><em>One workspace.</em></h1>
             <p>Ask Chief for the weekly numbers. Pass the follow-up to Sales. Your managed AI team does the work in XoomHQ, ready for your review.</p>
             <CTAButton booking eventLabel="herov2_primary">Book a Free AI Workflow Audit <ArrowRight size={16} /></CTAButton>
+            <a className="hero-live-demo" href="https://demo.xoomai.com.au" target="_blank" rel="noopener noreferrer" data-cta="herov2_live_demo"><span className="hero-live-dot" aria-hidden="true"/>Try the live demo <ArrowUpRight size={15}/></a>
             <a className="flight-skip" href="#client-proof">Skip the demo <ArrowDown size={14}/></a>
           </div>
           <div className="flight-demo">

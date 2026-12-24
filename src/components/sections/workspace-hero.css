@@ -24,6 +24,24 @@
 .flight-copy > p { max-width:35ch; font-size:clamp(1rem,1.4vw,1.15rem); line-height:1.55; color:#524c59; margin-bottom:1.5rem; }
 .flight-skip,.flight-foot a { display:inline-flex; align-items:center; gap:.4rem; min-height:44px; font-size:.82rem; color:#5b5461; }
 .flight-skip { display:flex; width:fit-content; }
+@property --demo-spin { syntax:"<angle>"; inherits:false; initial-value:0deg; }
+.hero-live-demo {
+  position:relative; display:flex; width:fit-content; align-items:center; gap:.55rem; margin-top:.75rem; min-height:44px; padding:.6rem 1.15rem;
+  border:2px solid transparent; border-radius:999px; font-size:.92rem; font-weight:600; color:#2b2433; text-decoration:none;
+  background:linear-gradient(#fff,#fff) padding-box, conic-gradient(from var(--demo-spin),#2f6bff,#22d3ee,#6d3bf5,#725292,#2f6bff) border-box;
+  box-shadow:0 6px 22px -10px #6d3bf588; animation:demo-spin 4s linear infinite, demo-glow 2.6s ease-in-out infinite;
+  transition:transform .2s ease, box-shadow .2s ease;
+}
+.hero-live-demo:hover { transform:translateY(-2px); box-shadow:0 10px 28px -10px #2f6bffaa; }
+.hero-live-demo:focus-visible { outline:2px solid #2f6bff; outline-offset:3px; }
+.hero-live-demo svg { transition:transform .2s ease; }
+.hero-live-demo:hover svg { transform:translate(2px,-2px); }
+.hero-live-dot { position:relative; width:8px; height:8px; border-radius:50%; background:#16b364; flex:none; }
+.hero-live-dot::after { content:""; position:absolute; inset:0; border-radius:50%; background:#16b364; animation:demo-ping 1.8s ease-out infinite; }
+@keyframes demo-spin { to { --demo-spin:360deg; } }
+@keyframes demo-glow { 50% { box-shadow:0 8px 30px -8px #22d3ee99; } }
+@keyframes demo-ping { 0% { transform:scale(1); opacity:.7; } 100% { transform:scale(2.6); opacity:0; } }
+@media (prefers-reduced-motion:reduce) { .hero-live-demo,.hero-live-dot::after { animation:none; } .hero-live-demo:hover { transform:none; } }
 .flight-skip:hover,.flight-foot a:hover { text-decoration:underline; }
 .flight-demo { min-width:0; }
 .flight-perspective { perspective:1450px; padding:1.5rem .85rem 3.8rem .7rem; }
